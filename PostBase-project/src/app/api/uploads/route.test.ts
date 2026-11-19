@@ -115,6 +115,20 @@ describe("POST /api/uploads", () => {
     );
   });
 
+  it("uses the detected type for listing media and refuses documents", async () => {
+    const photo = new File([pngBytes()], "photo.bin", { type: "application/octet-stream" });
+    const response = await POST(uploadRequest(photo, { purpose: "listing" }));
+    expect(response.status).toBe(201);
+    const { key } = await response.json();
+    expect(key).toMatch(/^listings\/member-1\/.*\.png$/);
+    expect(putObject).toHaveBeenCalledExactlyOnceWith(key, expect.any(File), "image/png");
+
+    const document = new File(["%PDF-1.7"], "photo.png", { type: "image/png" });
+    const refused = await POST(uploadRequest(document, { purpose: "listing" }));
+    expect(refused.status).toBe(400);
+    expect(putObject).toHaveBeenCalledTimes(1);
+  });
+
   it("refuses a file over the limit the detected type carries", async () => {
     const oversized = new File([pngBytes(11 * 1024 * 1024)], "huge.png", { type: "image/png" });
     const response = await POST(uploadRequest(oversized));

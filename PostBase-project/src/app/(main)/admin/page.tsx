@@ -1,5 +1,6 @@
 "use client";
 import { EmploymentReviews } from "@/components/admin/employment-reviews";
+import { PrivacyQueue } from "@/components/admin/privacy-queue";
 
 import Link from "next/link";
 import { AdminMemberDirectory } from "@/components/admin/member-directory";
@@ -140,6 +141,7 @@ export default function AdminPage() {
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="content">Content</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
+              <TabsTrigger value="privacy">Privacy requests</TabsTrigger>
             </TabsList>
             <TabsContent value="reports" className="space-y-4">
               <Label htmlFor="reportStatus">Report status</Label>
@@ -252,6 +254,7 @@ export default function AdminPage() {
               )}
             </TabsContent>
             <TabsContent value="users"><AdminMemberDirectory /></TabsContent>
+            <TabsContent value="privacy"><PrivacyQueue /></TabsContent>
             <TabsContent value="content">
               <h2 className="my-3 font-semibold">
                 Recent moderation decisions

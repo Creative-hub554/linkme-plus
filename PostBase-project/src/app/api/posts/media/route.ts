@@ -1,4 +1,5 @@
 import { requireAuth, successResponse, errorResponse } from "@/lib/api-helpers";
+import { detectUploadType } from "@/lib/file-signature";
 import {
   assertStorageConfigured,
   generateKey,
@@ -36,7 +37,12 @@ export async function POST(request: Request) {
       return errorResponse("A file is required");
     }
 
-    const validation = validateFile({ type: file.type, size: file.size }, "post");
+    const detected = await detectUploadType(file);
+    if (!detected) {
+      return errorResponse("File type not allowed");
+    }
+
+    const validation = validateFile({ type: detected.mime, size: file.size }, "post");
     if (!validation.valid) {
       return errorResponse(validation.error!);
     }
@@ -50,10 +56,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const key = generateKey(getFolderForPurpose("post"), session.user.id, file.name || "upload");
-    await putObject(key, file, file.type);
+    const key = generateKey(getFolderForPurpose("post"), session.user.id, `upload.${detected.extension}`);
+    await putObject(key, file, detected.mime);
 
-    return successResponse({ url: getPublicUrl(key), key, type: file.type }, 201);
+    return successResponse({ url: getPublicUrl(key), key, type: detected.mime }, 201);
   } catch (err) {
     console.error("Upload post media error:", err);
     return errorResponse("Failed to upload that file", 500);

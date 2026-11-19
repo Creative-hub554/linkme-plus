@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { IdentityVerificationSettings } from "@/components/settings/identity-verification";
+import { PrivacyRequests } from "@/components/settings/privacy-requests";
 import { FeedPreferencesSettings } from "@/components/settings/feed-preferences";
 import { AuthenticatorSecurity } from "@/components/auth/authenticator-security";
 import { AppearanceSettings } from "@/components/settings/appearance-settings";
@@ -452,6 +453,7 @@ export default function SettingsPage() {
       <IdentityVerificationSettings />
       <FeedPreferencesSettings />
       <AuthenticatorSecurity />
+      <PrivacyRequests />
 
       <Card>
         <CardHeader><CardTitle>Email</CardTitle><CardDescription>Your login email is managed by your authentication provider.</CardDescription></CardHeader>

@@ -56,8 +56,10 @@ const OLD_COVER = "https://test.r2.dev/covers/member-1/old.png";
 const CONFIG_PHOTO_ONE = "https://test.r2.dev/covers/member-1/config-1.png";
 const CONFIG_PHOTO_TWO = "https://test.r2.dev/covers/member-1/config-2.png";
 
-function imageFile(name = "cover.png", type = "image/png") {
-  return new File(["cover-bytes"], name, { type });
+const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function imageFile() {
+  return new File([PNG_SIGNATURE], "cover.bin", { type: "application/octet-stream" });
 }
 
 function uploadRequest(file: File) {
@@ -81,7 +83,11 @@ describe("POST /api/profile/cover", () => {
     expect(response.status).toBe(200);
     const { coverUrl } = await response.json();
     expect(coverUrl).toContain("/covers/member-1/");
-    expect(putObject).toHaveBeenCalledOnce();
+    expect(putObject).toHaveBeenCalledExactlyOnceWith(
+      expect.stringMatching(/\.png$/),
+      expect.any(File),
+      "image/png",
+    );
     expectGatedSequence("writes", [{ table: "profiles", values: { coverUrl } }]);
     // The previous cover, read before the write displaced it.
     expect(vi.mocked(deleteStoredObjects)).toHaveBeenCalledWith([OLD_COVER]);
@@ -98,7 +104,7 @@ describe("POST /api/profile/cover", () => {
   });
 
   it("refuses a file that is not an image before storing it", async () => {
-    const response = await POST(uploadRequest(imageFile("cover.txt", "text/plain")));
+    const response = await POST(uploadRequest(new File(["notes"], "cover.png", { type: "image/png" })));
 
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
@@ -122,7 +128,7 @@ describe("POST /api/profile/cover", () => {
   });
 
   it("refuses an image over the size limit before storing it", async () => {
-    const tooBig = new File([new Uint8Array(11 * 1024 * 1024)], "cover.png", {
+    const tooBig = new File([PNG_SIGNATURE, new Uint8Array(11 * 1024 * 1024)], "cover.png", {
       type: "image/png",
     });
 

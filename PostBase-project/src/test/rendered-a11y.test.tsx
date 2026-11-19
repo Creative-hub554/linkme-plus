@@ -239,6 +239,8 @@ const post = {
 /** What each endpoint answers with, so the populated states are what get audited. */
 const CANNED: Record<string, StubPayload> = {
   "/api/admin/users": { data: [{ id: "user-2", username: "maya_designs", role: "member", restrictionKind: null, restrictedUntil: null }], hasMore: false },
+  "/api/admin/privacy": { requests: [], hasMore: false },
+  "/api/privacy": { requests: [] },
   "/api/advertising": { campaigns: [], placements: [{ id: "placement-1", name: "Feed banner", location: "feed", dailyRate: 10000, currency: "KHR" }], settings: { merchantName: "Merchant", qrImageUrl: "https://example.com/qr.png", currency: "KHR" }, isAdmin: false, hasMore: false },
   "/api/advertising/sources": { listings: [], posts: [] },
   "/api/marketplace/inventory": { inventory: { id: "inventory-1", quantity: 5, lowStockThreshold: 2, sku: "CAMERA", unitCost: 100 }, movements: [] },

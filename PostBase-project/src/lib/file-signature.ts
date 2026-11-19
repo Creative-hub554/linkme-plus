@@ -19,6 +19,11 @@ export interface DetectedFileType {
   extension: string;
 }
 
+export async function detectUploadType(file: Blob): Promise<DetectedFileType | null> {
+  const header = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+  return detectFileType(header);
+}
+
 function bytesEqual(bytes: Uint8Array, offset: number, expected: readonly number[]): boolean {
   if (bytes.length < offset + expected.length) return false;
   return expected.every((value, index) => bytes[offset + index] === value);

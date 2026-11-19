@@ -1,5 +1,5 @@
 import { requireAuth, successResponse, errorResponse } from "@/lib/api-helpers";
-import { detectFileType } from "@/lib/file-signature";
+import { detectUploadType } from "@/lib/file-signature";
 import {
   MAX_DOCUMENT_SIZE,
   MAX_IMAGE_SIZE,
@@ -45,9 +45,6 @@ import {
  * request-body limit as well as by the per-type limits below.
  */
 
-/** Enough of the file to read every signature `detectFileType` knows. */
-const HEADER_BYTES = 64;
-
 function megabytes(bytes: number): number {
   return Math.round(bytes / 1024 / 1024);
 }
@@ -77,10 +74,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    // The first bytes are all the classifier needs, and reading only those
-    // keeps classification independent of how large the file is.
-    const header = new Uint8Array(await file.slice(0, HEADER_BYTES).arrayBuffer());
-    const detected = detectFileType(header);
+    const detected = await detectUploadType(file);
     if (!detected) {
       return errorResponse("That file is not an allowed image, video, or PDF");
     }

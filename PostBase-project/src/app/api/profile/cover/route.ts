@@ -3,6 +3,7 @@ import { ensureLocalUserProfile } from "@/lib/db/ensure-profile";
 import { profiles } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { requireAuth, successResponse, errorResponse } from "@/lib/api-helpers";
+import { detectUploadType } from "@/lib/file-signature";
 import {
   assertStorageConfigured,
   deleteStoredObjects,
@@ -33,11 +34,12 @@ export async function POST(request: Request) {
       return errorResponse("A cover image file is required");
     }
 
-    if (!file.type.startsWith("image/")) {
+    const detected = await detectUploadType(file);
+    if (!detected || !detected.mime.startsWith("image/")) {
       return errorResponse("Cover must be an image (JPG, PNG, GIF or WebP)");
     }
 
-    const validation = validateFile({ type: file.type, size: file.size }, "cover");
+    const validation = validateFile({ type: detected.mime, size: file.size }, "cover");
     if (!validation.valid) {
       return errorResponse(validation.error!);
     }
@@ -48,8 +50,8 @@ export async function POST(request: Request) {
       return errorResponse(storageError instanceof Error ? storageError.message : "Photo storage is not configured", 503);
     }
 
-    const key = generateKey(getFolderForPurpose("cover"), session.user.id, file.name);
-    await putObject(key, file, file.type);
+    const key = generateKey(getFolderForPurpose("cover"), session.user.id, `upload.${detected.extension}`);
+    await putObject(key, file, detected.mime);
     const coverUrl = getPublicUrl(key);
 
     await ensureLocalUserProfile(session.user);
