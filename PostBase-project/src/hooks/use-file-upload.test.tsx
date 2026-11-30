@@ -149,6 +149,61 @@ describe("useFileUpload uploadAll", () => {
     expect(latest?.successfulUploads).toHaveLength(0);
   });
 
+  it("keeps every other queued file's state intact while one uploads", async () => {
+    // The queue is a list, and each step rewrites one row of it. A map that
+    // replaced the whole list with the row it was working on would look
+    // correct with a single file queued and lose the rest the moment there
+    // were two — so this test queues two and checks both survive.
+    mountHook();
+    stubFetch((_url, init) => {
+      const name = (init.body as FormData).get("file") as File;
+      return json({ url: `https://cdn/${name.name}`, key: `keys/${name.name}` });
+    });
+
+    await call((api) => api.addFiles([file("a.png"), file("b.png")]));
+    await call((api) => api.uploadAll());
+
+    expect(latest?.uploads.map((u) => [u.status, u.url])).toEqual([
+      ["complete", "https://cdn/a.png"],
+      ["complete", "https://cdn/b.png"],
+    ]);
+  });
+
+  it("leaves a file that succeeded complete when the next one is refused", async () => {
+    mountHook();
+    stubFetch((_url, init) => {
+      const name = (init.body as FormData).get("file") as File;
+      return name.name === "bad.png"
+        ? json({ error: "File type not allowed" }, 400)
+        : json({ url: `https://cdn/${name.name}`, key: `keys/${name.name}` });
+    });
+
+    await call((api) => api.addFiles([file("bad.png"), file("good.png")]));
+    const results = await call((api) => api.uploadAll());
+
+    // The refusal is recorded on its own row and does not take the successful
+    // one with it, on the rows or in what the caller is handed back.
+    expect(latest?.uploads.map((u) => u.status)).toEqual(["error", "complete"]);
+    expect(results).toEqual([{ url: "https://cdn/good.png", key: "keys/good.png" }]);
+  });
+
+  it("records a rejection that is not an Error with the generic message", async () => {
+    mountHook();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw "the network fell over";
+      }),
+    );
+
+    await call((api) => api.addFiles([file()]));
+    await call((api) => api.uploadAll());
+
+    // A thrown string has no `.message`, so reading one would put `undefined`
+    // on the row. The generic message is the honest answer.
+    expect(latest?.uploads[0]).toMatchObject({ status: "error", error: "Upload failed" });
+  });
+
   it("does nothing when there is nothing pending", async () => {
     mountHook();
     const results = await call((api) => api.uploadAll());
