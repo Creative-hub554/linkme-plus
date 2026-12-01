@@ -1,4 +1,5 @@
 import { requireAuth, successResponse, errorResponse } from "@/lib/api-helpers";
+import { detectUploadType } from "@/lib/file-signature";
 import {
   assertStorageConfigured,
   generateKey,
@@ -13,12 +14,11 @@ import {
  * Accepts a multipart form with a single `file`, stores it in R2 under the
  * "post" purpose and answers with the public URL the post should record.
  *
- * The bytes are proxied through the server rather than PUT straight to R2 with
- * a presigned URL (`/api/uploads`). That presigned route cannot work from a
- * browser: the media bucket sends no `Access-Control-Allow-Origin`, so the
- * preflight is refused and the request never leaves. Attaching a photo to a
- * post failed exactly there. Server-side uploads are what the avatar and cover
- * routes already do.
+ * The bytes are proxied through the server rather than PUT straight to R2.
+ * A browser PUT to the bucket is refused — the media bucket sends no
+ * `Access-Control-Allow-Origin`, so the preflight never leaves the page — and
+ * a server that receives the bytes is also the only place their type and size
+ * can be checked instead of trusted. `/api/uploads` now works the same way.
  *
  * Ceiling: the file passes through this Worker, so it is bounded by the
  * platform's request-body limit. Today's composer attaches images (10MB max),
@@ -37,7 +37,12 @@ export async function POST(request: Request) {
       return errorResponse("A file is required");
     }
 
-    const validation = validateFile({ type: file.type, size: file.size }, "post");
+    const detected = await detectUploadType(file);
+    if (!detected) {
+      return errorResponse("File type not allowed");
+    }
+
+    const validation = validateFile({ type: detected.mime, size: file.size }, "post");
     if (!validation.valid) {
       return errorResponse(validation.error!);
     }
@@ -51,10 +56,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const key = generateKey(getFolderForPurpose("post"), session.user.id, file.name || "upload");
-    await putObject(key, file, file.type);
+    const key = generateKey(getFolderForPurpose("post"), session.user.id, `upload.${detected.extension}`);
+    await putObject(key, file, detected.mime);
 
-    return successResponse({ url: getPublicUrl(key), key, type: file.type }, 201);
+    return successResponse({ url: getPublicUrl(key), key, type: detected.mime }, 201);
   } catch (err) {
     console.error("Upload post media error:", err);
     return errorResponse("Failed to upload that file", 500);
