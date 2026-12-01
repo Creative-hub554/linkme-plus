@@ -169,10 +169,23 @@ export function Overlay({
         if (!next) onClose();
       }}
     >
+      {/*
+        No `forceMount` anywhere on this tree.
+
+        `forceMount` tells Radix to render the portal regardless of `open`, which
+        is only needed when something else — a CSS animation, a manual transition
+        — owns the exit. Here framer-motion owns it, and the two mechanisms
+        fight: the exit animation runs to completion (opacity 0, and the node is
+        still in the DOM afterwards), then Radix's own mount wrapper refuses to
+        release the portal, so a closed dialog stays on screen forever and the
+        page behind it stays inert. Dropping it leaves exactly one owner per
+        concern: `AnimatePresence` decides when the node leaves, and Radix
+        decides what it drags with it while leaving.
+      */}
       <AnimatePresence>
         {open && (
-          <Dialog.Portal forceMount key="overlay">
-            <Dialog.Overlay asChild forceMount>
+          <Dialog.Portal key="overlay">
+            <Dialog.Overlay asChild>
               <motion.div
                 className="ld-overlay"
                 initial={{ opacity: 0 }}
@@ -182,7 +195,6 @@ export function Overlay({
             </Dialog.Overlay>
             <Dialog.Content
               asChild
-              forceMount
               aria-describedby={undefined}
               onOpenAutoFocus={() => {
                 trigger.current =

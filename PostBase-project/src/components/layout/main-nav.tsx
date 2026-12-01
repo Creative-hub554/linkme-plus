@@ -23,6 +23,7 @@ import { signOut } from "@/lib/auth-client";
 import { NotificationBell } from "@/components/realtime/notification-bell";
 import { AuthTransitionOverlay } from "@/components/auth/auth-transition-overlay";
 import { isNavItemActive, mainNavItems, socialNavItems, visibleNavItems } from "@/lib/nav-items";
+import { BrandMark } from "@/components/layout/brand-mark";
 
 export function MainNav() {
   const pathname = usePathname();
@@ -59,14 +60,28 @@ export function MainNav() {
     <>
       {signingOut && <AuthTransitionOverlay mode="logout" />}
       <header className={cn("sticky top-0 z-50 w-full border-b border-surface-border bg-card/95 backdrop-blur", editorial && "community-masthead")}>
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
+      <div className="mx-auto flex min-h-16 max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6">
         {/* Logo */}
-        <Link href={isAuthenticated ? "/profile" : "/"} className={cn("flex items-center gap-2", editorial && "community-wordmark")}>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-blue text-white font-bold text-sm">
-            L+
+        <div className="flex shrink-0 items-center gap-5">
+          <BrandMark href={isAuthenticated ? "/profile" : "/"} className={editorial ? "community-wordmark" : undefined} />
+          <span className="hidden text-sm font-semibold tracking-wide text-navy-500 xl:inline">Connect&nbsp;&nbsp;•&nbsp;&nbsp;Share&nbsp;&nbsp;•&nbsp;&nbsp;Build&nbsp;&nbsp;•&nbsp;&nbsp;Grow</span>
+        </div>
+
+        {/* The labelled global search the reference puts in the masthead. A
+            plain GET form: it lands on /search?q=… whether or not scripts
+            have run, and the results page owns the actual searching. */}
+        <form action="/search" role="search" className="hidden min-w-0 flex-1 justify-center px-2 lg:flex">
+          <div className="relative w-full max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <input
+              type="search"
+              name="q"
+              aria-label="Search LinkMe+"
+              placeholder="Search people, jobs, listings"
+              className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
           </div>
-          <span className="text-lg font-bold tracking-tight text-navy-800">LinkMe<span className="text-brand-purple">+</span></span>
-        </Link>
+        </form>
 
         {/* Desktop Nav. Members see all three modules; a visitor sees the two
             that are theirs to browse — the rule lives in nav-items, not here. */}
@@ -80,10 +95,10 @@ export function MainNav() {
                   // Where the reader already is, said rather than only tinted.
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    "flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-brand-blue/10 text-brand-blue"
-                      : "text-navy-600 hover:bg-navy-50 hover:text-navy-800"
+                      ? "bg-accent text-primary"
+                      : "text-navy-600 hover:bg-accent hover:text-primary"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -99,8 +114,9 @@ export function MainNav() {
             <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
           ) : isAuthenticated ? (
             <>
-              {/* A link, not a button: this one leaves the page. */}
-              <IconButton label="Search" href="/search" className={editorial ? "inline-flex" : "hidden md:flex"}>
+              {/* The masthead search field carries desktop search; this compact
+                  icon keeps it reachable on a phone, where the field is hidden. */}
+              <IconButton label="Search" href="/search" className={editorial ? "inline-flex" : "flex lg:hidden"}>
                 <Search className="h-4 w-4" />
               </IconButton>
               <NotificationBell />
@@ -208,10 +224,10 @@ export function MainNav() {
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-brand-blue/10 text-brand-blue"
-                      : "text-navy-600 hover:bg-navy-50"
+                      ? "bg-accent text-primary"
+                      : "text-navy-600 hover:bg-accent"
                   )}
                 >
                   <item.icon className="h-4 w-4" />

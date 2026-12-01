@@ -12,9 +12,9 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LinkMe+ | Your people. Your next move.",
+  title: "LinkMe+ — Where your people, work, and ideas live together",
   description:
-    "LinkMe+ brings your community, creativity, marketplace, and career into one beautifully simple place.",
+    "LinkMePlus brings your community, creativity, marketplace, and career into one beautifully simple place.",
 };
 
 export default function RootLayout({
@@ -29,6 +29,13 @@ export default function RootLayout({
     // the attribute check would otherwise report a mismatch on every dark page.
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout in the app router, so the font loads for every page */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"
+        />
         {/*
          * The theme, applied before the first paint.
          *
