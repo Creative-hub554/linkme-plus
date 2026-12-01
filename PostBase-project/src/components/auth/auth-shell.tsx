@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Check, Link2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/layout/brand-mark";
 
 interface AuthShellProps {
   mode: "login" | "register";
@@ -11,16 +12,7 @@ interface AuthShellProps {
 }
 
 function LoginWordmark({ onDark = false }: { onDark?: boolean }) {
-  return (
-    <span className={cn("inline-flex items-center gap-2.5", onDark ? "text-white" : "text-navy-800")}>
-      <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple text-white shadow-sm">
-        <Link2 aria-hidden="true" className="size-6 -rotate-45" strokeWidth={2.5} />
-      </span>
-      <span className="text-xl font-extrabold tracking-tight">
-        LinkMe<span className={onDark ? "text-brand-purple-light" : "text-brand-purple"}>+</span>
-      </span>
-    </span>
-  );
+  return <BrandMark className={cn(onDark && "postbase-brand-on-dark")} />;
 }
 
 export function AuthShell({ mode, children, liveVisual }: AuthShellProps) {
@@ -37,10 +29,7 @@ export function AuthShell({ mode, children, liveVisual }: AuthShellProps) {
           <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-blue/30 blur-2xl" />
           <div className="relative">
             {isRegister ? (
-              <Link href="/" className="inline-flex items-center gap-2 text-white">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-black text-brand-blue">L+</span>
-                <span className="text-xl font-bold tracking-tight">LinkMe<span className="text-brand-purple-light">+</span></span>
-              </Link>
+              <BrandMark className="postbase-brand-on-dark" />
             ) : <LoginWordmark onDark />}
             <div className="mt-20 max-w-md">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur">
@@ -72,10 +61,7 @@ export function AuthShell({ mode, children, liveVisual }: AuthShellProps) {
         <section className="w-full">
           <div className="mb-6 flex items-center justify-between gap-3 lg:hidden">
             {isRegister ? (
-              <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-navy-800">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-blue text-sm font-black text-white">L+</span>
-                LinkMe<span className="text-brand-purple">+</span>
-              </Link>
+              <BrandMark />
             ) : <LoginWordmark />}
             <Link href={isRegister ? "/login" : "/register"} className="text-sm font-semibold text-brand-blue">
               {isRegister ? "Sign in" : "Create account"}

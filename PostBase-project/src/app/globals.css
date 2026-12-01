@@ -11,14 +11,14 @@
   --color-navy-700: #272f4e;
   --color-navy-800: #1a2034;
   --color-navy-900: #0d101a;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-light: #3b82f6;
-  --color-brand-blue-dark: #1d4ed8;
-  --color-brand-purple: #7c3aed;
-  --color-brand-purple-light: #8b5cf6;
+  --color-brand-blue: #1a56db;
+  --color-brand-blue-light: #5285ef;
+  --color-brand-blue-dark: #1741b3;
+  --color-brand-purple: #7645de;
+  --color-brand-purple-light: #9a72f0;
   --color-surface-white: #ffffff;
-  --color-surface-light-blue: #f3f7fc;
-  --color-surface-border: #d7e3f2;
+  --color-surface-light-blue: #f3f6fb;
+  --color-surface-border: #dbe4f0;
   /*
    * Permanently dark panels: the footer, the landing hero, the tooltip, the
    * cover previews and the video thumbnail wells. They are dark in *both*
@@ -26,11 +26,17 @@
    * colour and the dark theme flips it to light. These are its twin at the same
    * shades, and nothing overrides them.
    */
-  --color-ink-100: #d9dce6;
-  --color-ink-600: #343f68;
-  --color-ink-700: #272f4e;
-  --color-ink-800: #1a2034;
+  --color-ink-100: #eef1f5;
+  --color-ink-600: #475467;
+  --color-ink-700: #1d2939;
+  --color-ink-800: #101828;
   --font-sans: "Inter", "system-ui", "sans-serif";
+  /* The design system fixes Inter as the typography — the display face is
+     Inter too, differing only by weight and tighter tracking. */
+  --font-display: "Inter", "system-ui", "sans-serif";
+  /* Soft slate ambient shadow — the lift that gives cards depth on the
+     bright canvas. */
+  --shadow-card: 0 1px 2px rgb(15 23 38 / 6%), 0 8px 24px -12px rgb(15 23 38 / 14%);
 }
 
 /*
@@ -80,27 +86,30 @@
   --color-ring: hsl(var(--ring));
 }
 
+/* Semantic tokens for the crisp product direction: slate ink on white cards
+   over the #f3f6fb canvas; the selected/hover surface is a quiet #eaf0ff; the
+   primary action is the trust blue #1a56db. */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+  --background: 214 20% 95%;
+  --foreground: 222 47% 11%;
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 221.2 83.2% 53.3%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 221 77% 48%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
+  --secondary: 217 68% 95%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 214 20% 95%;
+  --muted-foreground: 215 13% 40%;
+  --accent: 217 68% 95%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 4 72% 49%;
   --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
-  --radius: 0.5rem;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 221 77% 48%;
+  --radius: 0.75rem;
 }
 
 /*
@@ -144,35 +153,43 @@
  * to the `ink-*` ramp, which nothing overrides.
  */
 .dark {
-  --background: 222.2 47% 6%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 40% 11%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 40% 11%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
+  /* Aurora dark theme: deep violet-black canvas #0b0913, panel #151021,
+     hairline #2b2340. The brand (links, filled actions, ring) is not set here:
+     the accent blocks below restate it per accent at (0,3,0), because the
+     pre-paint script always writes `data-accent` — a plain `.dark` value for
+     the brand would be dead on arrival and the accent light value (#1a56db on
+     the default) would fail contrast on this canvas (~3.2:1). */
+  --background: 256 38% 5%;
+  --foreground: 255 60% 96%;
+  --card: 257 32% 9%;
+  --card-foreground: 255 60% 96%;
+  --popover: 257 32% 9%;
+  --popover-foreground: 255 60% 96%;
+  --primary: 256 100% 68%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  --ring: 256 100% 84%;
+  --secondary: 257 30% 16%;
+  --secondary-foreground: 255 60% 96%;
+  --muted: 257 30% 16%;
+  --muted-foreground: 254 20% 68%;
+  --accent: 257 30% 16%;
+  --accent-foreground: 255 60% 96%;
+  --destructive: 344 90% 68%;
+  --destructive-foreground: 256 38% 5%;
+  --border: 256 24% 20%;
+  --input: 256 24% 20%;
 
-  --color-surface-light-blue: #080d17;
-  --color-surface-white: #0f1729;
-  --color-surface-border: #1e293b;
+  --color-surface-light-blue: #0b0913;
+  --color-surface-white: #151021;
+  --color-surface-border: #2b2340;
 
   --color-navy-50: #172038;
   --color-navy-100: #1e293b;
+  --color-navy-500: #b6c1d9;
   --color-navy-600: #94a3b8;
   --color-navy-700: #cbd5e1;
   --color-navy-800: #e2e8f0;
+  --color-navy-900: #eef2fa;
 
   /* Callouts and status colours, so a red-50 alert is a red-*tinted dark* box
      rather than a light one with dark text. Only the shades a callout actually
@@ -221,11 +238,11 @@
  * the default is a declared choice like the rest and the guard test can see it.
  */
 :root[data-accent="blue"] {
-  --primary: 221.2 83.2% 53.3%;
-  --ring: 221.2 83.2% 53.3%;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-light: #3b82f6;
-  --color-brand-blue-dark: #1d4ed8;
+  --primary: 221 77% 48%;
+  --ring: 221 77% 48%;
+  --color-brand-blue: #1a56db;
+  --color-brand-blue-light: #5285ef;
+  --color-brand-blue-dark: #1741b3;
 }
 
 :root[data-accent="violet"] {
@@ -261,6 +278,58 @@
 }
 
 /*
+ * Dark-theme accent values.
+ *
+ * The pre-paint script always writes `data-accent`, so these (0,3,0) blocks
+ * are what dark mode actually renders — a brand value in the plain `.dark`
+ * block would lose to the light accent blocks above and never apply. Each
+ * block lifts the accent for contrast on the #0b0913 canvas: links and the
+ * ring ride a light tint of the accent, the filled action a mid tint, and
+ * `--primary`/`--ring` follow so `bg-primary` buttons and focus rings stay
+ * legible. `--color-brand-blue-dark` is restated as the light value's own
+ * dark step so hover states keep their direction.
+ */
+.dark[data-accent="blue"] {
+  --primary: 256 100% 68%;
+  --ring: 256 100% 84%;
+  --color-brand-blue: #c4b0ff;
+  --color-brand-blue-light: #d8ccff;
+  --color-brand-blue-dark: #8f6bff;
+}
+
+.dark[data-accent="violet"] {
+  --primary: 258 90% 72%;
+  --ring: 258 90% 84%;
+  --color-brand-blue: #c4b5fd;
+  --color-brand-blue-light: #ddd6fe;
+  --color-brand-blue-dark: #8b5cf6;
+}
+
+.dark[data-accent="emerald"] {
+  --primary: 158 64% 52%;
+  --ring: 158 64% 70%;
+  --color-brand-blue: #6ee7b7;
+  --color-brand-blue-light: #a7f3d0;
+  --color-brand-blue-dark: #10b981;
+}
+
+.dark[data-accent="rose"] {
+  --primary: 350 89% 70%;
+  --ring: 350 89% 82%;
+  --color-brand-blue: #fda4af;
+  --color-brand-blue-light: #fecdd3;
+  --color-brand-blue-dark: #f43f5e;
+}
+
+.dark[data-accent="amber"] {
+  --primary: 38 92% 60%;
+  --ring: 38 92% 74%;
+  --color-brand-blue: #fcd34d;
+  --color-brand-blue-light: #fde68a;
+  --color-brand-blue-dark: #f59e0b;
+}
+
+/*
  * The default border colour, in `@layer base` deliberately.
  *
  * This was written bare, and bare CSS beats *every* layer regardless of
@@ -288,6 +357,79 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Headings and other display moments use the brand display face. Body copy
+   stays on the sans so long-form text keeps its measured rhythm. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* PostBase visual language — bright product canvas, compact chrome and the
+   blue/violet identity shown in the approved references. */
+@layer utilities {
+  .postbase-brand-icon {
+    display: grid;
+    width: 2.125rem;
+    height: 2.125rem;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #1744c9, #7645de);
+    box-shadow: 0 6px 16px rgb(32 77 217 / 24%);
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 850;
+    line-height: 1;
+  }
+  .postbase-wordmark {
+    color: hsl(var(--foreground));
+    font-size: 1.4rem;
+    font-weight: 850;
+    letter-spacing: -.06em;
+  }
+  .postbase-brand-on-dark .postbase-wordmark { color: #fff; }
+  .postbase-cta { background: radial-gradient(ellipse at 100% 10%, #734dc2 0%, transparent 58%), linear-gradient(115deg, #111f4b, #244bd0); }
+
+  header:not(.community-masthead) {
+    box-shadow: 0 1px 0 rgb(15 61 131 / 4%), 0 8px 28px rgb(23 69 130 / 4%);
+  }
+}
+
+/* Replace the old editorial beige theme with the approved crisp blue product
+   system while keeping the existing feed, jobs and marketplace structure. */
+@layer utilities {
+  .community-masthead .community-wordmark > div { background: linear-gradient(135deg, #1744c9, #7645de); }
+  .community-feed-heading h1,
+  .commerce-title,
+  .commerce-detail h1 {
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 780;
+    letter-spacing: -.045em;
+  }
+  .community-stream [data-community-post],
+  .community-composer > div,
+  .community-discover,
+  .commerce-job-preview,
+  .commerce-page :is(.commerce-job-card, .commerce-listing-card) {
+    box-shadow: 0 14px 35px rgb(27 77 145 / 7%);
+  }
+}
+
+/* Cover Studio keeps its cinematic preview, but the editor chrome now follows
+the light reference instead of reading like a separate dark application. */
+@layer utilities {
+  .cover-studio-root { color-scheme: light; }
+  .cover-studio-root > div:first-child { border-color: var(--color-surface-border); background: linear-gradient(90deg, #fff, #f8fbff); }
+  .cover-studio-root > div:first-child :is(.text-white\/80, .text-white\/60) { color: #314c72; }
+  .cover-studio-root .bg-\[\#0f172a\] { background: #fff; }
+  .cover-studio-root .border-white\/10 { border-color: #dce8f7; }
+  .cover-studio-root :is(.text-white, .text-white\/80) { color: #122d57; }
+  .cover-studio-root :is(.text-white\/60, .text-white\/50, .text-white\/40) { color: #6c7e99; }
+  .cover-studio-root :is(.bg-white\/5, .bg-white\/10) { background: #f5f9ff; }
+  .cover-studio-root :is(input, textarea, select) { color: #122d57; }
+}
+
 
 button, a, input, textarea, select {
   -webkit-tap-highlight-color: transparent;
@@ -407,17 +549,17 @@ button, a, input, textarea, select {
 /* Community feed and its navigation */
 /* Shared tokens for Feed, Jobs and Marketplace */
 :root {
-  --community-paper: #fffaf4;
-  --community-canvas: #f7f1e9;
-  --community-ink: #302721;
-  --community-muted: #6e5c50;
-  --community-line: #ded1c5;
-  --community-accent: #923f30;
-  --community-soft: #f4e4d8;
-  --community-action: #923f30;
-  --community-action-hover: #753326;
-  --community-on-action: #fffaf4;
-  --community-radius: 12px;
+  --community-paper: #ffffff;
+  --community-canvas: #f6f9ff;
+  --community-ink: #102a56;
+  --community-muted: #657694;
+  --community-line: #dce8f7;
+  --community-accent: #0b73f6;
+  --community-soft: #eaf3ff;
+  --community-action: #0b73f6;
+  --community-action-hover: #075fcc;
+  --community-on-action: #ffffff;
+  --community-radius: 16px;
 }
 .dark {
   --community-paper: #201b1b;
@@ -435,7 +577,7 @@ body:has(.community-masthead) { background: var(--community-canvas); }
 @layer utilities {
 .community-feed-frame, .community-masthead, .community-bottom-nav { color: var(--community-ink); }
 .community-masthead, .community-bottom-nav { background: var(--community-paper); border-color: var(--community-line); }
-.community-masthead .community-wordmark > div { background: #753f31; color: #fff5ec; }
+.community-masthead .community-wordmark > div { background: linear-gradient(135deg, #1744c9, #7645de); color: #fff; }
 .community-masthead .community-wordmark span { color: var(--community-ink); }
 .community-masthead .community-wordmark span span { color: var(--community-accent); }
 .community-masthead .community-menu-trigger {
