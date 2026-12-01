@@ -53,7 +53,7 @@ export const watches = [
 export const files = {
   ".freebuff/apply-collect-baselines.mjs": "c804eb03816d8251a0932a9d4503208dcbc5d7a4",
   ".freebuff/build-contents.mjs": "5a3c1e4d3639ccf4ad345d128ff83dc163b73795",
-  ".freebuff/ci.mjs": "a2a58fae19547eead103b0a5ff95d35dc681a72e",
+  ".freebuff/ci.mjs": "7c932fd4e9317542dee741d4f49427e138f6d07c",
   ".freebuff/collect-apply.mjs": "2e12a5bbd12b165575da17cb76fa71a5e4660880",
   ".freebuff/collect-budget-baselines.mjs": "b2d757d381a325adc94e743084d763bc95f5aaeb",
   ".freebuff/collect-budget-soft.mjs": "1ba522fec3a00c11613fc50d8d45291df9768d44",

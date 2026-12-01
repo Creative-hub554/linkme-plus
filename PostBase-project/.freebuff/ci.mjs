@@ -1824,11 +1824,32 @@ function inputAbsences(files) {
  * file that moved under the stage — which `fileDigest` already survives by hashing it as
  * absent. This is what lets the run *say* it, so "the tree moved" is a line on the stage's
  * row rather than something a reader has to infer from two hashes that differ.
+ *
+ * A suite's `copy-for-test` debris is excluded. The mutation suites copy a pinned script
+ * beside itself so it resolves its neighbours, and delete the copy when the case ends, so
+ * the file is on disk for exactly the length of one case. When that window falls inside a
+ * stage's run the file is in this walk and gone by the read below — a warning about a copy
+ * the suite was always going to remove, on a stage that passed, naming a file that was
+ * never an input in the first place. `gate-drift.mjs` already skips this same debris for
+ * the same reason (`TRANSIENT_SUITE_COPIES`); this is the other reader of the same walk,
+ * and it was reporting what that one had learned to ignore.
  */
 function missingInputs(stage) {
   if (cacheFiles === null || !stage.inputs) return [];
-  return inputFiles(cacheFiles, stage.inputs).filter((file) => !existsSync(file));
+  return inputFiles(cacheFiles, stage.inputs).filter(
+    (file) => !TRANSIENT_SUITE_COPY_NAME.test(file) && !existsSync(file),
+  );
 }
+
+/**
+ * A suite's copy of a pinned script, named for the case that made it.
+ *
+ * Deliberately the same three suffixes `gate-drift.mjs` refuses to scan: a genuinely new
+ * gate file never wears one, so anything carrying it is debris rather than a gate — and
+ * never a stage input whose disappearance says anything about the tree.
+ */
+const TRANSIENT_SUITE_COPY_NAME = /(\.copy-for-test|\.preflight-copy|\.coverage-copy)\.mjs$/;
+
 
 /**
  * Every file behind a stage's key, each with the input that put it there, or `null` when
