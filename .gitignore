@@ -6,3 +6,33 @@ dist/
 .env
 .env.local
 .dev.vars
+
+# Agent-tool skill caches. Each tool keeps its own full copy of the same
+# library (~170 files, 4.5MB apiece — 6,700+ files in total), so they are
+# local tooling, not project source. .agents/ is the canonical copy; the rest
+# are per-tool mirrors.
+.agents/
+.augment/
+.claude/
+.codebuddy/
+.codewhale/
+.continue/
+.cursor/
+.factory/
+.gemini/
+.kilocode/
+.kiro/
+.opencode/
+.qoder/
+.roo/
+.trae/
+.warp/
+.windsurf/
+.github/prompts/
+.workbuddy-ai/
+
+# Binary design documents are kept outside history.
+*.docx
+
+# Local scratch: screenshots, dependency caches, ad-hoc run logs.
+.tmp/

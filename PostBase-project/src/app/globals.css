@@ -11,14 +11,14 @@
   --color-navy-700: #272f4e;
   --color-navy-800: #1a2034;
   --color-navy-900: #0d101a;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-light: #3b82f6;
-  --color-brand-blue-dark: #1d4ed8;
-  --color-brand-purple: #7c3aed;
-  --color-brand-purple-light: #8b5cf6;
+  --color-brand-blue: #1a56db;
+  --color-brand-blue-light: #5285ef;
+  --color-brand-blue-dark: #1741b3;
+  --color-brand-purple: #7645de;
+  --color-brand-purple-light: #9a72f0;
   --color-surface-white: #ffffff;
-  --color-surface-light-blue: #f3f7fc;
-  --color-surface-border: #d7e3f2;
+  --color-surface-light-blue: #f3f6fb;
+  --color-surface-border: #dbe4f0;
   /*
    * Permanently dark panels: the footer, the landing hero, the tooltip, the
    * cover previews and the video thumbnail wells. They are dark in *both*
@@ -26,11 +26,17 @@
    * colour and the dark theme flips it to light. These are its twin at the same
    * shades, and nothing overrides them.
    */
-  --color-ink-100: #d9dce6;
-  --color-ink-600: #343f68;
-  --color-ink-700: #272f4e;
-  --color-ink-800: #1a2034;
+  --color-ink-100: #eef1f5;
+  --color-ink-600: #475467;
+  --color-ink-700: #1d2939;
+  --color-ink-800: #101828;
   --font-sans: "Inter", "system-ui", "sans-serif";
+  /* The design system fixes Inter as the typography — the display face is
+     Inter too, differing only by weight and tighter tracking. */
+  --font-display: "Inter", "system-ui", "sans-serif";
+  /* Soft slate ambient shadow — the lift that gives cards depth on the
+     bright canvas. */
+  --shadow-card: 0 1px 2px rgb(15 23 38 / 6%), 0 8px 24px -12px rgb(15 23 38 / 14%);
 }
 
 /*
@@ -80,27 +86,30 @@
   --color-ring: hsl(var(--ring));
 }
 
+/* Semantic tokens for the crisp product direction: slate ink on white cards
+   over the #f3f6fb canvas; the selected/hover surface is a quiet #eaf0ff; the
+   primary action is the trust blue #1a56db. */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+  --background: 214 20% 95%;
+  --foreground: 222 47% 11%;
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 221.2 83.2% 53.3%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 221 77% 48%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
+  --secondary: 217 68% 95%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 214 20% 95%;
+  --muted-foreground: 215 13% 40%;
+  --accent: 217 68% 95%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 4 72% 49%;
   --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221.2 83.2% 53.3%;
-  --radius: 0.5rem;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 221 77% 48%;
+  --radius: 0.75rem;
 }
 
 /*
@@ -144,35 +153,43 @@
  * to the `ink-*` ramp, which nothing overrides.
  */
 .dark {
-  --background: 222.2 47% 6%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 40% 11%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 40% 11%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
+  /* Aurora dark theme: deep violet-black canvas #0b0913, panel #151021,
+     hairline #2b2340. The brand (links, filled actions, ring) is not set here:
+     the accent blocks below restate it per accent at (0,3,0), because the
+     pre-paint script always writes `data-accent` — a plain `.dark` value for
+     the brand would be dead on arrival and the accent light value (#1a56db on
+     the default) would fail contrast on this canvas (~3.2:1). */
+  --background: 256 38% 5%;
+  --foreground: 255 60% 96%;
+  --card: 257 32% 9%;
+  --card-foreground: 255 60% 96%;
+  --popover: 257 32% 9%;
+  --popover-foreground: 255 60% 96%;
+  --primary: 256 100% 68%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  --ring: 256 100% 84%;
+  --secondary: 257 30% 16%;
+  --secondary-foreground: 255 60% 96%;
+  --muted: 257 30% 16%;
+  --muted-foreground: 254 20% 68%;
+  --accent: 257 30% 16%;
+  --accent-foreground: 255 60% 96%;
+  --destructive: 344 90% 68%;
+  --destructive-foreground: 256 38% 5%;
+  --border: 256 24% 20%;
+  --input: 256 24% 20%;
 
-  --color-surface-light-blue: #080d17;
-  --color-surface-white: #0f1729;
-  --color-surface-border: #1e293b;
+  --color-surface-light-blue: #0b0913;
+  --color-surface-white: #151021;
+  --color-surface-border: #2b2340;
 
   --color-navy-50: #172038;
   --color-navy-100: #1e293b;
+  --color-navy-500: #b6c1d9;
   --color-navy-600: #94a3b8;
   --color-navy-700: #cbd5e1;
   --color-navy-800: #e2e8f0;
+  --color-navy-900: #eef2fa;
 
   /* Callouts and status colours, so a red-50 alert is a red-*tinted dark* box
      rather than a light one with dark text. Only the shades a callout actually
@@ -221,11 +238,11 @@
  * the default is a declared choice like the rest and the guard test can see it.
  */
 :root[data-accent="blue"] {
-  --primary: 221.2 83.2% 53.3%;
-  --ring: 221.2 83.2% 53.3%;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-light: #3b82f6;
-  --color-brand-blue-dark: #1d4ed8;
+  --primary: 221 77% 48%;
+  --ring: 221 77% 48%;
+  --color-brand-blue: #1a56db;
+  --color-brand-blue-light: #5285ef;
+  --color-brand-blue-dark: #1741b3;
 }
 
 :root[data-accent="violet"] {
@@ -261,6 +278,58 @@
 }
 
 /*
+ * Dark-theme accent values.
+ *
+ * The pre-paint script always writes `data-accent`, so these (0,3,0) blocks
+ * are what dark mode actually renders — a brand value in the plain `.dark`
+ * block would lose to the light accent blocks above and never apply. Each
+ * block lifts the accent for contrast on the #0b0913 canvas: links and the
+ * ring ride a light tint of the accent, the filled action a mid tint, and
+ * `--primary`/`--ring` follow so `bg-primary` buttons and focus rings stay
+ * legible. `--color-brand-blue-dark` is restated as the light value's own
+ * dark step so hover states keep their direction.
+ */
+.dark[data-accent="blue"] {
+  --primary: 256 100% 68%;
+  --ring: 256 100% 84%;
+  --color-brand-blue: #c4b0ff;
+  --color-brand-blue-light: #d8ccff;
+  --color-brand-blue-dark: #8f6bff;
+}
+
+.dark[data-accent="violet"] {
+  --primary: 258 90% 72%;
+  --ring: 258 90% 84%;
+  --color-brand-blue: #c4b5fd;
+  --color-brand-blue-light: #ddd6fe;
+  --color-brand-blue-dark: #8b5cf6;
+}
+
+.dark[data-accent="emerald"] {
+  --primary: 158 64% 52%;
+  --ring: 158 64% 70%;
+  --color-brand-blue: #6ee7b7;
+  --color-brand-blue-light: #a7f3d0;
+  --color-brand-blue-dark: #10b981;
+}
+
+.dark[data-accent="rose"] {
+  --primary: 350 89% 70%;
+  --ring: 350 89% 82%;
+  --color-brand-blue: #fda4af;
+  --color-brand-blue-light: #fecdd3;
+  --color-brand-blue-dark: #f43f5e;
+}
+
+.dark[data-accent="amber"] {
+  --primary: 38 92% 60%;
+  --ring: 38 92% 74%;
+  --color-brand-blue: #fcd34d;
+  --color-brand-blue-light: #fde68a;
+  --color-brand-blue-dark: #f59e0b;
+}
+
+/*
  * The default border colour, in `@layer base` deliberately.
  *
  * This was written bare, and bare CSS beats *every* layer regardless of
@@ -288,6 +357,79 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Headings and other display moments use the brand display face. Body copy
+   stays on the sans so long-form text keeps its measured rhythm. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* PostBase visual language — bright product canvas, compact chrome and the
+   blue/violet identity shown in the approved references. */
+@layer utilities {
+  .postbase-brand-icon {
+    display: grid;
+    width: 2.125rem;
+    height: 2.125rem;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #1744c9, #7645de);
+    box-shadow: 0 6px 16px rgb(32 77 217 / 24%);
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 850;
+    line-height: 1;
+  }
+  .postbase-wordmark {
+    color: hsl(var(--foreground));
+    font-size: 1.4rem;
+    font-weight: 850;
+    letter-spacing: -.06em;
+  }
+  .postbase-brand-on-dark .postbase-wordmark { color: #fff; }
+  .postbase-cta { background: radial-gradient(ellipse at 100% 10%, #734dc2 0%, transparent 58%), linear-gradient(115deg, #111f4b, #244bd0); }
+
+  header:not(.community-masthead) {
+    box-shadow: 0 1px 0 rgb(15 61 131 / 4%), 0 8px 28px rgb(23 69 130 / 4%);
+  }
+}
+
+/* Replace the old editorial beige theme with the approved crisp blue product
+   system while keeping the existing feed, jobs and marketplace structure. */
+@layer utilities {
+  .community-masthead .community-wordmark > div { background: linear-gradient(135deg, #1744c9, #7645de); }
+  .community-feed-heading h1,
+  .commerce-title,
+  .commerce-detail h1 {
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 780;
+    letter-spacing: -.045em;
+  }
+  .community-stream [data-community-post],
+  .community-composer > div,
+  .community-discover,
+  .commerce-job-preview,
+  .commerce-page :is(.commerce-job-card, .commerce-listing-card) {
+    box-shadow: 0 14px 35px rgb(27 77 145 / 7%);
+  }
+}
+
+/* Cover Studio keeps its cinematic preview, but the editor chrome now follows
+the light reference instead of reading like a separate dark application. */
+@layer utilities {
+  .cover-studio-root { color-scheme: light; }
+  .cover-studio-root > div:first-child { border-color: var(--color-surface-border); background: linear-gradient(90deg, #fff, #f8fbff); }
+  .cover-studio-root > div:first-child :is(.text-white\/80, .text-white\/60) { color: #314c72; }
+  .cover-studio-root .bg-\[\#0f172a\] { background: #fff; }
+  .cover-studio-root .border-white\/10 { border-color: #dce8f7; }
+  .cover-studio-root :is(.text-white, .text-white\/80) { color: #122d57; }
+  .cover-studio-root :is(.text-white\/60, .text-white\/50, .text-white\/40) { color: #6c7e99; }
+  .cover-studio-root :is(.bg-white\/5, .bg-white\/10) { background: #f5f9ff; }
+  .cover-studio-root :is(input, textarea, select) { color: #122d57; }
+}
+
 
 button, a, input, textarea, select {
   -webkit-tap-highlight-color: transparent;
@@ -403,3 +545,373 @@ button, a, input, textarea, select {
 
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Community feed and its navigation */
+/* Shared tokens for Feed, Jobs and Marketplace */
+:root {
+  --community-paper: #ffffff;
+  --community-canvas: #f6f9ff;
+  --community-ink: #102a56;
+  --community-muted: #657694;
+  --community-line: #dce8f7;
+  --community-accent: #0b73f6;
+  --community-soft: #eaf3ff;
+  --community-action: #0b73f6;
+  --community-action-hover: #075fcc;
+  --community-on-action: #ffffff;
+  --community-radius: 16px;
+}
+.dark {
+  --community-paper: #201b1b;
+  --community-canvas: #181515;
+  --community-ink: #f8ede4;
+  --community-muted: #c9b4a6;
+  --community-line: #4b3b36;
+  --community-accent: #ffc1a9;
+  --community-soft: #372724;
+  --community-action: #ffc1a9;
+  --community-action-hover: #ffd5c4;
+  --community-on-action: #321b17;
+}
+body:has(.community-masthead) { background: var(--community-canvas); }
+@layer utilities {
+.community-feed-frame, .community-masthead, .community-bottom-nav { color: var(--community-ink); }
+.community-masthead, .community-bottom-nav { background: var(--community-paper); border-color: var(--community-line); }
+.community-masthead .community-wordmark > div { background: linear-gradient(135deg, #1744c9, #7645de); color: #fff; }
+.community-masthead .community-wordmark span { color: var(--community-ink); }
+.community-masthead .community-wordmark span span { color: var(--community-accent); }
+.community-masthead .community-menu-trigger {
+  min-height: 44px;
+  width: auto;
+  gap: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--community-line);
+  border-radius: 9px;
+  color: var(--community-ink);
+}
+.community-menu-trigger[aria-expanded="true"] { background: var(--community-soft); }
+.community-mobile-menu {
+  background: var(--community-paper);
+  border-color: var(--community-line);
+  max-height: calc(100dvh - 124px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.community-mobile-menu > nav { margin-inline: auto; max-width: 42rem; padding-inline: 16px; }
+.community-menu-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.community-menu-links a, .community-discover a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  color: var(--community-ink);
+}
+.community-menu-links a:hover, .community-discover a:hover { background: var(--community-soft); }
+.community-masthead a[aria-current="page"], .community-bottom-nav a[aria-current="page"] {
+  color: var(--community-accent);
+  background: var(--community-soft);
+  border-radius: 9px;
+}
+.community-social { max-width: 72rem; margin: 0 auto 16px; }
+.community-social > div { gap: 6px; }
+.community-social > div { flex-wrap: wrap; }
+.community-composer > div { min-width: 0; }
+.community-social a { border: 0; border-radius: 8px; color: var(--community-muted); }
+.community-social a[aria-current="page"] { background: var(--community-soft); color: var(--community-accent); }
+.community-feed-heading,
+.commerce-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-block: 1px solid var(--community-line);
+  padding-block: clamp(14px, 3vw, 26px);
+  margin-bottom: 18px;
+}
+.community-feed-heading h1,
+.commerce-title,
+.commerce-detail h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.1rem, 6.3vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.community-feed-heading p { color: var(--community-muted); margin-top: 7px; font-size: .9rem; }
+.community-feed-layout { display: grid; gap: 24px; align-items: start; }
+.community-composer > div {
+  border-color: var(--community-line);
+  border-inline-start: 3px solid var(--community-accent);
+  background: var(--community-paper);
+  box-shadow: none;
+}
+.community-composer textarea { background: var(--community-canvas); border-color: var(--community-line); color: var(--community-ink); }
+.community-updates-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--community-line); padding-bottom: 8px; }
+.community-updates-heading h2, .community-discover h2 { font-size: .95rem; font-weight: 700; }
+.community-updates-heading span { color: var(--community-muted); font-size: .8rem; }
+.community-stream [data-community-post] { border-radius: var(--community-radius); background: var(--community-paper); border-color: var(--community-line); box-shadow: none; }
+.community-discover { display: none; border: 1px solid var(--community-line); border-radius: var(--community-radius); padding: 14px; background: var(--community-paper); }
+.community-discover h2 { padding: 4px 10px 8px; }
+@media (min-width: 1024px) {
+  .community-feed-layout { grid-template-columns: minmax(0, 1fr) minmax(210px, 260px); }
+  .community-discover { display: block; position: sticky; top: 72px; }
+}
+
+
+.commerce-page .commerce-create {
+  min-height: 44px;
+  background: var(--community-action);
+  color: var(--community-on-action);
+  white-space: normal;
+}
+.commerce-page .commerce-create:hover { background: var(--community-action-hover); }
+.commerce-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.commerce-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.commerce-job-board { display: grid; gap: 20px; align-items: start; }
+.commerce-job-preview, .commerce-page :is(.commerce-job-card, .commerce-listing-card) {
+  border: 1px solid var(--community-line);
+  border-radius: var(--community-radius);
+  background: var(--community-paper);
+}
+.commerce-job-preview { padding: 22px; }
+@media (min-width: 1024px) {
+  .commerce-job-board { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .commerce-job-preview { position: sticky; top: 72px; max-height: calc(100dvh - 90px); overflow: auto; }
+  .commerce-job-card[data-preview-selected] { border-inline-start: 3px solid var(--community-accent); }
+}
+.commerce-page .commerce-listing-card h3 {
+  font-weight: 650;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.commerce-page .commerce-listing-card > div:first-child { aspect-ratio: 4 / 3; }
+
+/* Retheme shared controls within the three editorial destinations. */
+:is(.community-feed, .commerce-page, .community-masthead, .community-bottom-nav) {
+  --color-brand-blue: var(--community-action);
+  --color-brand-blue-dark: var(--community-action-hover);
+  --color-brand-blue-light: var(--community-accent);
+  --color-surface-border: var(--community-line);
+  --color-surface-light-blue: var(--community-canvas);
+  --color-navy-800: var(--community-ink);
+  color: var(--community-ink);
+}
+
+:is(.community-feed, .commerce-page, .community-masthead) .bg-brand-blue.text-white {
+  color: var(--community-on-action);
+}
+
+:is(.community-feed, .commerce-page, .community-masthead) .text-muted-foreground {
+  color: var(--community-muted);
+}
+
+:is(.community-feed, .commerce-page) :is(.bg-card, input, textarea, select) {
+  background-color: var(--community-paper);
+  border-color: var(--community-line);
+}
+
+:is(.community-feed, .commerce-page, .community-masthead, .community-bottom-nav)
+  :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--community-accent);
+  outline-offset: 2px;
+}
+
+.commerce-detail h1 { font-weight: 400; }
+.commerce-links a { color: var(--community-accent); }
+.commerce-page [role="group"][aria-label^="Filter"] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.commerce-page [role="group"][aria-label^="Filter"] button {
+  min-height: 44px;
+  background: var(--community-paper);
+  border-color: var(--community-line);
+  color: var(--community-ink);
+}
+.commerce-page [role="group"][aria-label^="Filter"] button[aria-pressed="true"] {
+  background: var(--community-soft);
+  border-color: var(--community-accent);
+  color: var(--community-accent);
+}
+
+}
+
+/*
+ * Marketplace colors from the design preview.
+ *
+ * The `mk-dark` scope lives on the marketplace page wrappers; `body:has()` is
+ * what carries the remap past the page's own div — the masthead and footer are
+ * drawn by the shell outside it, and they must follow into the dark or the
+ * page would float on a light band. The values are the ld tokens from
+ * linkme-design.css: obsidian canvas, indigo/burgundy ambient accents, coral
+ * action, warm cream text.
+ */
+body:has(.mk-dark) {
+  --community-paper: #14101a;
+  --community-canvas: #080409;
+  --community-ink: #f8eae8;
+  --community-muted: #d28479;
+  --community-line: rgb(220 201 199 / 14%);
+  --community-accent: #ba4838;
+  --community-soft: rgb(28 25 89 / 25%);
+  --community-action: #4340ba;
+  --community-action-hover: #5653d6;
+  --community-on-action: #f8eae8;
+  /* The base body rule paints text with shadcn's `--foreground`, so the dark
+     scope has to carry that token too — otherwise the page turns dark and the
+     ink stays navy. */
+  --foreground: 0 0% 96%;
+  --background: 280 33% 3%;
+  --border: 0 0% 25%;
+  --muted-foreground: 8 45% 65%;
+  --card: 280 20% 8%;
+  --card-foreground: 0 0% 96%;
+  --popover: 280 20% 8%;
+  --popover-foreground: 0 0% 96%;
+  background: var(--community-canvas);
+  color-scheme: dark;
+}
+/* Match the shared community layer so scoped selectors can override it. */
+@layer utilities {
+body:has(.mk-dark) .community-masthead,
+body:has(.mk-dark) .community-bottom-nav,
+body:has(.mk-dark) footer {
+  background: var(--community-paper);
+  border-color: var(--community-line);
+  color: var(--community-ink);
+}
+
+body:has(.mk-dark) footer a,
+body:has(.mk-dark) .community-bottom-nav a {
+  color: var(--community-muted);
+}
+body:has(.mk-dark) footer a:hover {
+  color: var(--community-ink);
+}
+/* Glass cards: the mock's listing card is a translucent indigo pane, not paper. */
+.mk-dark .commerce-listing-card {
+  background: rgb(28 25 89 / 18%);
+  border-color: rgb(220 201 199 / 14%);
+  box-shadow: 0 24px 70px rgb(89 59 94 / 19%);
+  backdrop-filter: blur(6px);
+}
+.mk-dark .commerce-listing-card h3 {
+  color: #f8eae8;
+}
+.mk-dark .commerce-listing-card .text-brand-blue {
+  color: #f8eae8;
+}
+/* Price rides the image as the mock's dark pill, top-right. */
+.mk-price-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #100b19;
+  color: #fff1e9;
+  font-weight: 760;
+  font-size: 0.85rem;
+}
+/* The ghost tile behind a listing without media. */
+.mk-dark .bg-surface-light-blue {
+  background: rgb(28 25 89 / 25%);
+  color: var(--community-muted);
+}
+/* Typography: the mock sets its headings in Inter with tight tracking, not the
+   editorial serif — the serif was the light theme's signature. */
+.mk-dark .commerce-title,
+.mk-dark .commerce-detail h1,
+.mk-dark h1 {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+}
+/* Badges: the shared Badge is a light-theme chip (navy-100 fill, navy ink). On
+   the glass tile a white blob is the loudest thing on the card, so the dark
+   scope repaints the card's overlay chips as translucent panes with cream ink.
+   `.bg-navy-100` is the `secondary` variant's fill — the only one these
+   overlays use. */
+.mk-dark .commerce-listing-card .bg-navy-100 {
+  background: rgb(8 4 9 / 78%);
+  color: #fff1e9;
+  border-color: rgb(220 201 199 / 22%);
+  backdrop-filter: blur(4px);
+}
+/* The category chip in the card's body sits on the glass, not on a photo. */
+.mk-dark .commerce-listing-card .text-foreground {
+  color: #fff1e9;
+}
+.mk-dark .commerce-listing-card [class*="border"] {
+  border-color: rgb(220 201 199 / 22%);
+}
+/* Sub-links under the heading take the mock's coral accent, not the old
+   terracotta underline. */
+.mk-dark .commerce-links a {
+  color: var(--community-muted);
+  text-decoration-color: rgb(210 132 121 / 45%);
+}
+.mk-dark .commerce-links a:hover {
+  color: #fff1e9;
+}
+/* Section rules and the search row read as hairlines on the dark canvas. */
+.mk-dark .commerce-heading {
+  border-color: rgb(220 201 199 / 14%);
+}
+.mk-dark :is(input, select, textarea) {
+  background: rgb(20 16 26 / 88%);
+  border-color: rgb(220 201 199 / 18%);
+  color: #fff1e9;
+}
+.mk-dark :is(input, select, textarea)::placeholder {
+  color: rgb(210 132 121 / 75%);
+}
+}
+
+/* Shared motion for menus, dialogs and form controls. */
+:root {
+  --ui-motion-fast: 140ms;
+  --ui-motion-standard: 200ms;
+  --ui-motion-ease: cubic-bezier(.2, .65, .3, 1);
+}
+
+@keyframes ui-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ui-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ui-panel-enter {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-mobile-panel { animation: ui-panel-enter var(--ui-motion-standard) var(--ui-motion-ease); }
+  .ui-overlay[data-state="open"] { animation: ui-fade-in var(--ui-motion-standard) var(--ui-motion-ease); }
+  .ui-overlay[data-state="closed"] { animation: ui-fade-out var(--ui-motion-fast) ease-in both; }
+  :is(.community-feed, .commerce-page, .community-masthead, .community-bottom-nav)
+    :is(a, button, input, textarea, select) {
+    transition: background-color var(--ui-motion-fast) ease,
+      border-color var(--ui-motion-fast) ease, color var(--ui-motion-fast) ease,
+      box-shadow var(--ui-motion-fast) ease;
+  }
+}
