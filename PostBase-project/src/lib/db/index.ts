@@ -75,6 +75,10 @@ export const db: AppDb = new Proxy(fallbackDb, {
   get(_target, property) {
     const instance = (requestDb.getStore() ?? (() => fallbackDb))();
     const value = Reflect.get(instance, property, instance);
+    // `$client` is the postgres client itself — a callable object whose own
+    // methods (end, unsafe, options) live on the function. Binding it would
+    // strip those properties, so pass it through untouched.
+    if (property === "$client") return value;
     return typeof value === "function" ? value.bind(instance) : value;
   },
 });

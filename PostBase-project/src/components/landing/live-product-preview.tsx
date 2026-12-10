@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Heart, MessageCircle, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ChevronRight, Heart, Link as LinkIcon, MessageCircle, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { shortVideoTemplates } from "@/components/cover-studio/short-video-templates";
 import { AmbientPlaybackButton } from "@/components/shared/ambient-playback-button";
 import { SceneStrip } from "@/components/shared/scene-strip";
@@ -39,7 +39,7 @@ export function LiveProductPreview() {
       <div className="relative overflow-hidden rounded-[2rem] border border-surface-border bg-card p-3 shadow-2xl shadow-navy-900/10">
         <div className="overflow-hidden rounded-[1.4rem] bg-surface-light-blue">
           <div className="flex items-center justify-between border-b border-surface-border bg-card/80 px-4 py-3 backdrop-blur">
-            <div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-blue text-[10px] font-bold text-white">L+</span><span className="text-xs font-bold text-navy-800">LinkMe+</span></div>
+            <div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand-blue to-brand-purple text-white"><LinkIcon className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /></span><span className="text-xs font-bold text-navy-800">LinkMe+</span></div>
             <div className="flex items-center gap-3 text-muted-foreground"><Search className="h-4 w-4" /><span className="flex h-6 items-center gap-1 rounded-full bg-emerald-50 px-2 text-[9px] font-semibold text-emerald-600"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />Live</span><div className="h-6 w-6 rounded-full bg-brand-purple/20" /></div>
           </div>
 

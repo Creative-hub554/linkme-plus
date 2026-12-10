@@ -17,21 +17,35 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { signOut } from "@/lib/auth-client";
 import { NotificationBell } from "@/components/realtime/notification-bell";
 import { AuthTransitionOverlay } from "@/components/auth/auth-transition-overlay";
-import { isNavItemActive, mainNavItems, visibleNavItems } from "@/lib/nav-items";
+import { isNavItemActive, mainNavItems, socialNavItems, visibleNavItems } from "@/lib/nav-items";
+import { BrandMark } from "@/components/layout/brand-mark";
 
 export function MainNav() {
   const pathname = usePathname();
   const router = useRouter();
   const { isAuthenticated, isLoading, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const editorial = ["/feed", "/jobs", "/marketplace"].some((root) => pathname === root || pathname.startsWith(root + "/"));
   const [signingOut, setSigningOut] = useState(false);
   const avatarUrl = user?.image ?? user?.user_metadata?.avatar_url ?? user?.user_metadata?.picture ?? undefined;
   const displayName = user?.name ?? user?.user_metadata?.full_name ?? user?.user_metadata?.name ?? "User";
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setMobileOpen(false);
+      menuTrigger.current?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
 
   const handleSignOut = async () => {
     if (signingOut) return;
@@ -45,15 +59,29 @@ export function MainNav() {
   return (
     <>
       {signingOut && <AuthTransitionOverlay mode="logout" />}
-      <header className="sticky top-0 z-50 w-full border-b border-surface-border bg-card/95 shadow-[0_1px_8px_rgba(26,32,52,0.04)] backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
+      <header className={cn("sticky top-0 z-50 w-full border-b border-surface-border bg-card/95 backdrop-blur", editorial && "community-masthead")}>
+      <div className="mx-auto flex min-h-16 max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-blue text-white font-bold text-sm">
-            L+
+        <div className="flex shrink-0 items-center gap-5">
+          <BrandMark href={isAuthenticated ? "/profile" : "/"} className={editorial ? "community-wordmark" : undefined} />
+          <span className="hidden text-sm font-semibold tracking-wide text-navy-500 xl:inline">Connect&nbsp;&nbsp;•&nbsp;&nbsp;Share&nbsp;&nbsp;•&nbsp;&nbsp;Build&nbsp;&nbsp;•&nbsp;&nbsp;Grow</span>
+        </div>
+
+        {/* The labelled global search the reference puts in the masthead. A
+            plain GET form: it lands on /search?q=… whether or not scripts
+            have run, and the results page owns the actual searching. */}
+        <form action="/search" role="search" className="hidden min-w-0 flex-1 justify-center px-2 lg:flex">
+          <div className="relative w-full max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <input
+              type="search"
+              name="q"
+              aria-label="Search LinkMe+"
+              placeholder="Search people, jobs, listings"
+              className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
           </div>
-          <span className="text-lg font-bold tracking-tight text-navy-800">LinkMe<span className="text-brand-purple">+</span></span>
-        </Link>
+        </form>
 
         {/* Desktop Nav. Members see all three modules; a visitor sees the two
             that are theirs to browse — the rule lives in nav-items, not here. */}
@@ -67,10 +95,10 @@ export function MainNav() {
                   // Where the reader already is, said rather than only tinted.
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    "flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-brand-blue/10 text-brand-blue"
-                      : "text-navy-600 hover:bg-navy-50 hover:text-navy-800"
+                      ? "bg-accent text-primary"
+                      : "text-navy-600 hover:bg-accent hover:text-primary"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -86,8 +114,9 @@ export function MainNav() {
             <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />
           ) : isAuthenticated ? (
             <>
-              {/* A link, not a button: this one leaves the page. */}
-              <IconButton label="Search" href="/search" className="hidden md:flex">
+              {/* The masthead search field carries desktop search; this compact
+                  icon keeps it reachable on a phone, where the field is hidden. */}
+              <IconButton label="Search" href="/search" className={editorial ? "inline-flex" : "flex lg:hidden"}>
                 <Search className="h-4 w-4" />
               </IconButton>
               <NotificationBell />
@@ -167,13 +196,14 @@ export function MainNav() {
               panel's `id` and the open state are passed once, in one place, and
               the component writes both attributes. */}
           <DisclosureButton
+            ref={menuTrigger}
             open={mobileOpen}
             controls="mobile-nav"
             label={mobileOpen ? "Close menu" : "Open menu"}
-            className="md:hidden"
+            className={cn("md:hidden", editorial && "community-menu-trigger")}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}{editorial && <span aria-hidden="true">Menu</span>}
           </DisclosureButton>
         </div>
       </div>
@@ -183,8 +213,8 @@ export function MainNav() {
           session — the public modules and the theme for all, and the account's
           own door where one exists. */}
       {mobileOpen && (
-        <div id="mobile-nav" className="md:hidden border-t border-surface-border bg-card">
-          <nav className="flex flex-col p-2">
+        <div id="mobile-nav" className={cn("ui-mobile-panel md:hidden border-t border-surface-border bg-card", editorial && "community-mobile-menu")}>
+          <nav aria-label="Mobile navigation" className="flex flex-col p-2">
             {visibleNavItems(mainNavItems, isAuthenticated).map((item) => {
               const isActive = isNavItemActive(pathname, item);
               return (
@@ -194,10 +224,10 @@ export function MainNav() {
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-brand-blue/10 text-brand-blue"
-                      : "text-navy-600 hover:bg-navy-50"
+                      ? "bg-accent text-primary"
+                      : "text-navy-600 hover:bg-accent"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -212,6 +242,18 @@ export function MainNav() {
                 purpose: it is drawn from the same tokens as the page, so the
                 change is visible right here, and closing on it would hide the
                 only feedback there is. */}
+            {editorial && isAuthenticated && (
+              <div className="community-menu-links">
+                {socialNavItems.filter((item) => item.href !== "/feed").map((item) => (
+                  <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>
+                    <item.icon aria-hidden="true" className="size-4" />{item.label}
+                  </Link>
+                ))}
+                <Link href="/settings" onClick={() => setMobileOpen(false)}>
+                  <Settings aria-hidden="true" className="size-4" />Settings
+                </Link>
+              </div>
+            )}
             <div className="border-t mt-2 px-3 pb-1 pt-3">
               <ThemeChoiceGroup />
             </div>

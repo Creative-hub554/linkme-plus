@@ -340,7 +340,7 @@ export function CoverStudio() {
     // a page: it is mounted inside the profile's tab, where `min-h-screen` would
     // have pushed the footer a screen down. The dark shell stays, because the
     // studio's own preview controls are drawn for it.
-    <div className="overflow-hidden rounded-xl bg-[#0a0f1a] text-white">
+    <div className="cover-studio-root overflow-hidden rounded-2xl border border-surface-border bg-white text-navy-800 shadow-xl shadow-blue-950/5">
       {/* A div, not a `header`: inside the profile this is part of a tab, not
           the top of the document. */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4">
