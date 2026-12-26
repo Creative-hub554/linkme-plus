@@ -1,7 +1,7 @@
+import { PageTransition } from "@/components/layout/page-transition";
 import "@/lib/weak-ref-polyfill";
 import type { Metadata } from "next";
-import { MainNav } from "@/components/layout/main-nav";
-import { BottomNav } from "@/components/layout/bottom-nav";
+import { SiteFrame } from "@/components/layout/site-frame";
 import { Footer } from "@/components/layout/footer";
 import { AuthProvider } from "@/components/auth-provider";
 import { NotificationProvider } from "@/components/providers/notification-provider";
@@ -12,9 +12,9 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LinkMe+ | Your people. Your next move.",
+  title: "LinkMe+ — Where your people, work, and ideas live together",
   description:
-    "LinkMe+ brings your community, creativity, marketplace, and career into one beautifully simple place.",
+    "LinkMePlus brings your community, creativity, marketplace, and career into one beautifully simple place.",
 };
 
 export default function RootLayout({
@@ -29,6 +29,13 @@ export default function RootLayout({
     // the attribute check would otherwise report a mismatch on every dark page.
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout in the app router, so the font loads for every page */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"
+        />
         {/*
          * The theme, applied before the first paint.
          *
@@ -47,15 +54,13 @@ export default function RootLayout({
                 `ThemeProvider`, because it is the one place both the account
                 and the applied accent can be read — see its own comment. */}
             <ThemeSync />
+            <PageTransition />
             <NotificationProvider>
               {/* One tooltip provider for the whole app. Radix needs it above every
                   tooltip, and a single one also means hovering one control is enough
                   for the next tooltip to open without waiting again. */}
               <TooltipProvider>
-                <MainNav />
-                <main className="mx-auto max-w-7xl px-4 py-6 pb-20 md:pb-6">{children}</main>
-                <Footer />
-                <BottomNav />
+                <SiteFrame footer={<Footer />}>{children}</SiteFrame>
               </TooltipProvider>
             </NotificationProvider>
           </AuthProvider>

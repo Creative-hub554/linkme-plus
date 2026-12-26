@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 48" role="img" aria-label="LinkMe+ (dark backgrounds)">
+  <defs>
+    <linearGradient id="lm-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1744c9"/>
+      <stop offset="1" stop-color="#7645de"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" x="4" y="4" rx="10" fill="url(#lm-g)"/>
+  <g transform="translate(9 9)" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <text x="56" y="32" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.6" fill="#eff4ff">LinkMe<tspan fill="#9db8ff">+</tspan></text>
+</svg>

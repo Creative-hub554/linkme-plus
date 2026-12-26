@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 48" role="img" aria-label="LinkMe+ (monochrome)">
+  <g transform="translate(4 4)" fill="none" stroke="#12213b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </g>
+  <text x="56" y="32" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.6" fill="#12213b">LinkMe+</text>
+</svg>

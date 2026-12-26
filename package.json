@@ -1,0 +1,13 @@
+{
+  "name": "websitebuildertoolsai",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix PostBase-project install",
+    "dev": "npm --prefix PostBase-project run dev",
+    "build": "npm --prefix PostBase-project run build",
+    "preview": "npm --prefix PostBase-project run preview",
+    "typecheck": "npm --prefix PostBase-project run typecheck",
+    "lint": "npm --prefix PostBase-project run lint",
+    "test": "npm --prefix PostBase-project run test"
+  }
+}
