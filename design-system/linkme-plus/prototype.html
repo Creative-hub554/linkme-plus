@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkMe+ UI Design</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0f1726);--paper:light-dark(#fff,#182335);--text:light-dark(#12213b,#eff4ff);--muted:light-dark(#52637e,#acbcd4);--line:light-dark(#dbe4f0,#394963);--blue:light-dark(#204dd9,#adc3ff);--soft:light-dark(#eaf0ff,#263958);--red:light-dark(#aa253c,#ffacba);--green:light-dark(#146243,#a6ebca);--amber:light-dark(#77460b,#ffdb96);--warm:light-dark(#fff1d4,#49361e);--radius:16px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.06em;line-height:1.08}h2{font-size:20px;letter-spacing:-.035em;line-height:1.25}h3{font-size:15px;line-height:1.35}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,textarea,select{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue)}button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font-weight:700;cursor:pointer;text-decoration:none}button:hover,.button:hover{background:var(--soft);text-decoration:none}button:disabled{cursor:default;opacity:.58}.primary{background:#204dd9;color:#fff}.primary:hover{background:#1638ad}.secondary{border-color:var(--line);background:var(--paper)}.danger{color:var(--red)}.active{background:var(--soft);color:var(--blue)}.text-link{color:var(--blue);font-weight:700}.muted,small{color:var(--muted)}.muted{font-size:14px}small{font-size:12px}.icon{width:18px;height:18px;flex:none;vertical-align:middle}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:absolute;top:-80px;left:12px;z-index:10;background:var(--paper);padding:10px}.skip:focus{top:12px}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:13px 24px;position:sticky;top:0;z-index:3}.logo{display:inline-flex;align-items:center;gap:9px;font-size:23px;font-weight:850;letter-spacing:-.06em;color:var(--text);white-space:nowrap}.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#1744c9,#7645de);color:#fff}.logo b{color:var(--blue)}.top-search{display:flex;align-items:center;gap:10px;max-width:380px;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding-left:12px}.top-search input{border:0;background:transparent;padding:8px 10px 8px 0;min-height:39px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.top-actions .button{padding:7px 9px}.avatar{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:50%;flex:none;background:var(--soft);color:var(--blue);font-size:12px;font-weight:850}.avatar.large{width:62px;height:62px;font-size:18px}
+.frame{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:calc(100dvh - 70px);max-width:1600px;margin:auto}.rail{padding:20px 14px;border-right:1px solid var(--line)}.rail section{margin-bottom:17px}.rail h2{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 10px;margin-bottom:6px}.rail a{display:flex;align-items:center;gap:10px;border-radius:9px;color:var(--text);padding:7px 10px;min-height:37px;font-weight:650}.rail a:hover,.rail a[aria-current=page]{background:var(--soft);color:var(--blue);text-decoration:none}.picker,header.top .public-actions{display:none}.public-view .top-search,.public-view .top-actions,.public-view .rail{display:none}.public-view header.top .public-actions{display:flex;margin-left:auto}.public-view .frame{display:block}.public-view .picker{display:flex;justify-content:center;padding:8px 16px;border-bottom:1px solid var(--line)}.public-view .picker label{display:flex;align-items:center;gap:8px}.public-view .picker select{width:auto;max-width:230px;min-height:36px}.public-view .wrap{max-width:1050px}.rail details{padding:5px 10px}.rail summary{cursor:pointer;font-weight:700;color:var(--muted)}.rail details a{padding-inline:3px}
+main:focus{outline:none}main{min-width:0;padding:clamp(16px,3.4vw,44px);scroll-margin-top:85px}.wrap{max-width:1150px;margin:auto;display:grid;gap:20px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.heading p{margin-top:6px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.stack{display:grid;gap:14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.columns{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px}.tile{display:grid;gap:9px;align-content:start}.tile h2 a{color:var(--text)}.list{display:grid;gap:0}.list>*+*{border-top:1px solid var(--line)}.list article,.list>a{padding:12px 0;min-width:0}.list>a{display:block}.list article:first-child,.list>a:first-child{padding-top:0}.list article:last-child,.list>a:last-child{padding-bottom:0}.badge{display:inline-flex;align-items:center;width:max-content;max-width:100%;border-radius:999px;padding:4px 9px;background:var(--soft);color:var(--blue);font-weight:750;font-size:12px}.pending{background:var(--warm);color:var(--amber)}.ok{color:var(--green)}.line{height:1px;background:var(--line);border:0;margin:0}.quiet{padding:12px;border-radius:12px;background:var(--soft)}.hero{position:relative;overflow:hidden;border-radius:20px;color:#fff;background:radial-gradient(ellipse at 100% 10%,#734dc2 0%,transparent 58%),linear-gradient(115deg,#111f4b,#244bd0);padding:clamp(24px,5vw,60px);display:grid;gap:16px;min-height:205px;align-content:center}.hero h1{max-width:19ch}.hero p{max-width:48ch;color:#e6edff;font-size:16px}.hero .secondary{background:#fff;color:#1638ad}.hero .hero-shape{position:absolute;right:-48px;bottom:-105px;width:330px;aspect-ratio:1;border:1px solid #ffffff52;border-radius:39%;rotate:-28deg;pointer-events:none;box-shadow:0 0 0 30px #ffffff12,0 0 0 64px #ffffff0e}.hero>*:not(.hero-shape){position:relative}.poster{padding:24px;border-radius:12px;min-height:115px;background:linear-gradient(120deg,#182e63,#4433a1);color:#fff}.poster h2{font-size:clamp(23px,4vw,34px)}.cover{height:110px;border-radius:12px;background:linear-gradient(120deg,#244bc4,#7652d1);margin-bottom:-38px}.identity{padding-inline:14px}.identity .avatar{border:3px solid var(--paper)}
+form.stack{max-width:750px}label{display:grid;gap:5px;font-weight:700}input,select,textarea{display:block;width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 11px;min-height:42px;font-weight:400}input[type=checkbox]{width:17px;min-height:17px;accent-color:#204dd9}.check{display:flex;align-items:center;gap:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.form-error{color:var(--red);font-weight:650}.narrow{width:min(100%,560px);margin-inline:auto}.auth{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:auto}.auth form.panel{border:0;padding:0}.auth>.panel{padding:clamp(18px,4vw,38px)}.auth .hero{min-height:100%}.auth .hero h2{letter-spacing:-.06em;line-height:1.08;font-size:clamp(28px,4vw,42px)}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg a,.seg button{min-height:38px}.chat-form label{flex:1}.chat-form button{align-self:end}.review-grid,.chat-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.thread{display:grid;gap:10px}.bubble{background:var(--bg);max-width:84%;width:fit-content;padding:10px 13px;border-radius:12px;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:var(--soft)}.chat-form{display:flex;gap:8px}.notification{font-size:14px;padding:12px 18px;background:var(--soft);color:var(--blue);border-bottom:1px solid var(--line)}.notification:empty{display:none}.policy{max-width:70ch}.policy section{display:grid;gap:6px}.footer{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;color:var(--muted)}.amount{font-size:20px;font-weight:800;letter-spacing:-.035em}.product-art{height:112px;display:grid;place-items:center;background:var(--soft);color:var(--blue);border-radius:11px}.product-art svg{width:37px;height:37px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.table th{color:var(--muted);font-size:12px}.table tr:last-child td{border-bottom:0}.break{overflow-wrap:anywhere}
+@media(max-width:940px){.frame{grid-template-columns:175px minmax(0,1fr)}.columns{grid-template-columns:1fr}.rail{padding-inline:9px}.top-actions .wide-only{display:none}}
+@media(max-width:690px){header.top{padding:9px 12px;gap:9px;flex-wrap:wrap;position:static}.top-search{order:3;max-width:none;flex:1 0 100%}.frame{display:block}.rail{display:none}.picker{display:block;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--paper)}.picker select{min-height:44px}main{padding:16px;scroll-margin-top:0}.fields,.auth,.review-grid,.chat-grid{grid-template-columns:1fr}.auth .hero{display:none}.top-actions .button{min-height:44px}.panel{padding:14px}.hero-shape{display:none}}
+@media(prefers-reduced-motion:no-preference){button,.button,.rail a{transition:background-color .16s,color .16s}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#/"><i data-icon="link"></i><span>LinkMe<b>+</b></span></a>
+  <form class="top-search" data-form="search" role="search"><i data-icon="search"></i><label class="sr" for="global-search">Search LinkMe+</label><input id="global-search" name="query" placeholder="Search people, jobs, listings"></form>
+  <div class="public-actions row"><a class="button" href="#/login">Sign in</a><a class="button primary" href="#/register">Join LinkMe+</a></div><div class="top-actions"><a class="button wide-only" href="#/messages"><i data-icon="message-circle"></i> Messages</a><a class="button" href="#/profile" aria-label="Dara Sok profile"><span class="avatar">DS</span></a></div>
+</header>
+<div class="notification" role="status" id="status"></div>
+<div class="picker"><label>Preview screen <select id="screen-picker"></select></label></div>
+<div class="frame"><nav class="rail" id="rail" aria-label="LinkMe+ screens"></nav><main id="main" tabindex="-1"></main></div>
+<script>
+const ICONS={"link":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg>","search":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg>","message-circle":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-message-circle icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"></path></svg>","layout-grid":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layout-grid icon\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect></svg>","users":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"></path><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"></path><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle></svg>","building-2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-building2 lucide-building-2 icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"></path><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"></path><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"></path><path d=\"M10 6h4\"></path><path d=\"M10 10h4\"></path><path d=\"M10 14h4\"></path><path d=\"M10 18h4\"></path></svg>","briefcase-business":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-briefcase-business icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 12h.01\"></path><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"></path><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"></rect></svg>","store":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-store icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\"></path><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"></path><path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\"></path><path d=\"M2 7h20\"></path><path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\"></path></svg>","megaphone":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-megaphone icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 11 18-5v12L3 14v-3z\"></path><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"></path></svg>","user-round":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-round icon\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"8\" r=\"5\"></circle><path d=\"M20 21a8 8 0 0 0-16 0\"></path></svg>","image":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image icon\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"></rect><circle cx=\"9\" cy=\"9\" r=\"2\"></circle><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"></path></svg>","settings":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>","shield-check":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shield-check icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>","circle-help":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-help icon\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path></svg>","heart":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-heart icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg>","lock-keyhole":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-lock-keyhole icon\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"16\" r=\"1\"></circle><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"></path></svg>","armchair":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-armchair icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"></path><path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"></path><path d=\"M5 18v2\"></path><path d=\"M19 18v2\"></path></svg>","monitor":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-monitor icon\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line></svg>","package":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-package icon\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><polyline points=\"3.29 7 12 12 20.71 7\"></polyline><path d=\"m7.5 4.27 9 5.15\"></path></svg>"};
+'use strict';
+const sections = {
+  Discover: [['/feed','Feed','layout-grid'],['/search','Search','search'],['/groups','Groups','users'],['/pages','Company pages','building-2']],
+  Opportunities: [['/jobs','Jobs','briefcase-business'],['/marketplace','Marketplace','store'],['/advertising','Advertising','megaphone']],
+  Account: [['/messages','Messages','message-circle'],['/profile','Profile','user-round'],['/cover-studio','Cover studio','image'],['/settings','Settings','settings']],
+  Operations: [['/admin','Admin','shield-check'],['/help','Help','circle-help']],
+};
+const publicLinks = [['/','Home'],['/login','Sign in'],['/register','Create account'],['/forgot-password','Forgot password'],['/reset-password','Reset password'],['/about','About'],['/ads','Advertise'],['/careers','Careers'],['/press','Press'],['/safety','Safety'],['/report','Report a concern'],['/account-restricted','Account restricted'],['/privacy','Privacy'],['/terms','Terms'],['/cookies','Cookies'],['/ad-policy','Advertising policy']];
+const detailLinks = [['/groups/design','Group detail'],['/pages/mekong-studio','Company page detail'],['/pages/new','Create a company page'],['/jobs/product-designer','Job detail'],['/jobs/new','Post a job'],['/jobs/manage','Manage jobs'],['/marketplace/standing-desk','Listing detail'],['/marketplace/new','Sell an item'],['/marketplace/inventory','Inventory'],['/marketplace/saved','Saved items']];
+const aliases = {'/groups/design':'/groups','/pages/mekong-studio':'/pages','/pages/new':'/pages','/jobs/product-designer':'/jobs','/jobs/new':'/jobs','/jobs/manage':'/jobs','/marketplace/standing-desk':'/marketplace','/marketplace/new':'/marketplace','/marketplace/inventory':'/marketplace','/marketplace/saved':'/marketplace'};
+const allRoutes = [...Object.values(sections).flat(), ...publicLinks, ...detailLinks];
+const main = document.getElementById('main');
+const picker = document.getElementById('screen-picker');
+const status = document.getElementById('status');
+const state = {
+  posts: [{name:'Kanika Srey', initials:'KS', meta:'Product designer · 2h', text:'We’re growing our design team at Mekong Studio. If you enjoy turning early ideas into clear, usable interfaces, we’d love to hear from you.', featured:true, likes:12, liked:false}],
+  jobs: [{id:'product-designer', title:'Product Designer', company:'Mekong Studio', location:'Phnom Penh', type:'Full-time', description:'Design tools for independent businesses. Work with research and engineering to turn customer needs into simple workflows.', status:'Published'}],
+  review: [{id:'operations-coordinator',title:'Operations Coordinator',company:'Lotus Works',location:'Phnom Penh',type:'Full-time',description:'Coordinate vendor schedules and support day-to-day office operations.',status:'Pending review'}],
+  reviewed: [],
+  listings: [{id:'standing-desk',title:'Standing desk',price:85,category:'Home & office',location:'BKK1, Phnom Penh',condition:'Good',description:'Adjustable desk with a bamboo top. Pickup in BKK1.',saved:false,mine:false,icon:'armchair'}, {id:'monitor',title:'27-inch monitor',price:120,category:'Electronics',location:'Toul Kork, Phnom Penh',condition:'Like new',description:'Includes HDMI cable and stand.',saved:false,mine:false,icon:'monitor'}],
+  groups:[{id:'design', name:'Cambodia Design Community', description:'Share work, find feedback, and meet local designers.',members:428,joined:false}],
+  pages:[{id:'mekong-studio', name:'Mekong Studio',description:'A product design studio in Phnom Penh.',followers:114,followed:false}],
+  chats:[{name:'Kanika Srey', initials:'KS', messages:[{mine:false,text:'Hi Dara! Thanks for sharing your portfolio.'},{mine:true,text:'Thanks for taking a look. I’d love to hear more about the role.'}]},{name:'Vannak Lim',initials:'VL',messages:[{mine:false,text:'Hi! Are you still interested in the desk?'}]}],
+  chat:0, admin:'Jobs', reviewId:'operations-coordinator', filter:'All', applications:[], campaigns:[], reports:[], name:'Dara Sok',
+};
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = name => '<i data-icon="'+name+'"></i>';
+const link = (label,path,kind='secondary') => '<a class="button '+kind+'" href="#'+path+'">'+esc(label)+'</a>';
+const action = (label,key,kind='secondary',id='') => '<button type="button" class="'+kind+'" data-action="'+key+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const badge = value => '<span class="badge '+(value==='Pending review'?'pending':'')+'">'+esc(value)+'</span>';
+const avatar = (initials,large=false) => '<span class="avatar '+(large?'large':'')+'" aria-hidden="true">'+esc(initials)+'</span>';
+const initials = name => name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+const input = (label,name,opts='') => '<label>'+label+'<input name="'+name+'" '+opts+'></label>';
+const select = (label,name,options) => '<label>'+label+'<select name="'+name+'">'+options.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label>';
+const textarea = (label,name,opts='') => '<label>'+label+'<textarea rows="3" name="'+name+'" '+opts+'></textarea></label>';
+const submit = label => '<button type="submit" class="primary">'+label+'</button>';
+const heading = (title,sub='',cta='') => '<div class="heading"><div><h1>'+esc(title)+'</h1>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div>'+cta+'</div>';
+const panel = content => '<section class="panel stack">'+content+'</section>';
+const empty = (title,body,cta='') => panel('<h2>'+title+'</h2><p class="muted">'+body+'</p>'+cta);
+const form = (key,fields,button,extra='') => '<form class="panel stack" data-form="'+key+'" '+extra+'>'+fields+'<p class="form-error" role="alert" hidden></p><div class="form-actions">'+submit(button)+'</div></form>';
+const rowLink = (title,sub,path) => '<article><a class="text-link break" href="#'+path+'">'+esc(title)+'</a><p class="muted">'+esc(sub)+'</p></article>';
+const href = path => '#'+path;
+const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let serial = 0;
+const identifier = name => (slug(name)||'item')+'-'+(++serial);
+
+function home(){
+ return '<section class="hero"><span class="hero-shape"></span><h1>Find your people. Find your next move.</h1><p>Connect with professionals in Cambodia, discover local opportunities, and share what you’re working on.</p><div class="row">'+link('Create account','/register','secondary')+link('Explore the feed','/feed','primary')+'</div></section>'+
+ '<div class="tiles">'+[['Local opportunities','Find a role or post an opening.','/jobs','briefcase-business'],['Professional communities','Meet peers and share what you know.','/groups','users'],['Marketplace','Find useful things nearby.','/marketplace','store']].map(([title,description,path,ico])=>'<article class="panel tile">'+icon(ico)+'<h2><a href="#'+path+'">'+title+'</a></h2><p class="muted">'+description+'</p></article>').join('')+'</div>'+
+ '<footer class="footer">'+['/about','/help','/privacy','/terms','/safety'].map(path=>'<a href="#'+path+'">'+publicLinks.concat([['/help','Help']]).find(item=>item[0]===path)[1]+'</a>').join('')+'</footer>';
+}
+function auth(path){
+ const register=path==='/register', login=path==='/login', reset=path==='/reset-password';
+ const title=register?'Create your account':login?'Welcome back':reset?'Set a new password':'Reset your password';
+ const fields=(register?input('Full name','name','required autocomplete="name"'):'')+
+  (reset?'':input('Email address','email','type="email" required autocomplete="email"'))+
+  (login||register||reset?input('Password','password','type="password" required autocomplete="'+(login?'current-password':'new-password')+'" '+(login?'':'minlength="8"')):'')+
+  (register?'<label class="check"><input type="checkbox" required> <span>I agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</span></label>':'');
+ const foot=login?'<a href="#/forgot-password">Forgot password?</a><a href="#/register">Create an account</a>':'<a href="#/login">Back to sign in</a>';
+ return '<div class="auth"><section class="hero"><span class="hero-shape"></span><h2>Make your next connection.</h2><p>Meet local professionals, build relationships, and discover work.</p></section><div class="panel stack"><h1>'+title+'</h1>'+
+ form(path.slice(1),fields,login?'Sign in':register?'Create account':reset?'Save password':'Send reset link')+'<div class="row between">'+foot+'</div></div></div>';
+}
+function feed(){
+ const cards=state.posts.map((post,i)=>panel('<div class="row">'+avatar(post.initials)+'<div><strong>'+esc(post.name)+'</strong><p class="muted">'+esc(post.meta)+'</p></div></div><p class="break">'+esc(post.text)+'</p>'+
+  (post.featured?'<div class="poster"><small style="color:#e3eaff">Mekong Studio · Phnom Penh</small><h2>Build with us.</h2><p>Product Designer · Full-time</p></div>':'')+
+  '<div class="row"><button type="button" data-action="like" data-id="'+i+'" aria-pressed="'+post.liked+'" class="'+(post.liked?'active':'')+'">'+icon('heart')+' '+(post.liked?'Liked':'Like')+(post.likes?' · '+post.likes:'')+'</button>'+(post.featured?link('View job','/jobs/product-designer'):'')+'</div>')).join('');
+ return heading('Feed','Updates from your professional network.')+
+ '<div class="columns"><div class="stack">'+form('post',textarea('Start a post','text','required maxlength="1000" placeholder="Share an update with your network"'),'Post')+cards+'</div><aside class="stack">'+panel('<div class="row">'+avatar(initials(state.name))+'<div><a class="text-link" href="#/profile">'+esc(state.name)+'</a><p class="muted">Phnom Penh, Cambodia</p></div></div>')+
+ panel('<h2>Recent jobs</h2><div class="list">'+state.jobs.slice(0,4).map(j=>rowLink(j.title,[j.company,j.location].filter(Boolean).join(' · '),'/jobs/'+j.id)).join('')+'</div>'+link('Browse jobs','/jobs'))+'</aside></div>';
+}
+function search(query){
+ const pool=[...(state.discoverable===false?[]:[{title:state.name,meta:'Member · Phnom Penh',path:'/profile'}]),...state.jobs.map(j=>({title:j.title,meta:'Job · '+j.company,path:'/jobs/'+j.id})),...state.listings.map(j=>({title:j.title,meta:'Listing · '+j.category,path:'/marketplace/'+j.id})),...state.groups.map(j=>({title:j.name,meta:'Group',path:'/groups/'+j.id})),...state.pages.map(j=>({title:j.name,meta:'Company page',path:'/pages/'+j.id}))];
+ const results=query?pool.filter(r=>(r.title+' '+r.meta).toLowerCase().includes(query.toLowerCase())):pool;
+ return heading('Search',query?'Results for “'+query+'”':'Find people, jobs, groups, and listings.')+form('search',input('Search LinkMe+','query','type="search" value="'+esc(query)+'"'),'Search')+
+  (results.length?panel('<h2>'+results.length+' results</h2><div class="list">'+results.map(r=>rowLink(r.title,r.meta,r.path)).join('')+'</div>'):empty('No results','Try another name, role, or category.'));
+}
+function jobs(path){
+ if(path==='/jobs/new') return heading('Post a job','An administrator reviews each listing before it appears publicly.',link('Manage jobs','/jobs/manage'))+
+ form('job','<div class="fields">'+input('Job title','title','required maxlength="200"')+select('Company','company',['Mekong Studio','Lotus Works'])+input('Location','location','placeholder="Phnom Penh"')+select('Employment type','type',['Full-time','Part-time','Contract','Internship'])+'</div>'+textarea('Job description','description','required')+
+ '<div class="quiet stack"><h2>'+icon('lock-keyhole')+' Private office evidence</h2><p class="muted">Only authorized reviewers can see evidence. It stays off the public listing.</p><label class="check"><input name="evidence" type="checkbox" required> Attach sample office photo</label></div>','Submit for review');
+ if(path==='/jobs/manage') return heading('Manage jobs','Track publication and administrator decisions.',link('Post a job','/jobs/new','primary'))+
+ panel('<div class="list">'+[...state.review,...state.jobs,...state.reviewed].map(j=>'<article class="row between"><div><h3>'+esc(j.title)+'</h3><p class="muted">'+esc(j.company+(j.reason?' · '+j.reason:''))+'</p></div>'+badge(j.status)+'</article>').join('')+'</div>');
+ if(path==='/jobs'){
+  const types=['All','Full-time','Part-time','Contract','Internship'];
+  const visible=state.jobs.filter(j=>state.filter==='All'||j.type===state.filter);
+  return heading('Jobs','Explore opportunities from companies in your network.',link('Post a job','/jobs/new','primary'))+
+   '<div class="row between"><div class="seg">'+types.map(t=>'<button type="button" aria-pressed="'+(state.filter===t)+'" class="'+(state.filter===t?'active':'')+'" data-action="job-filter" data-id="'+t+'">'+t+'</button>').join('')+'</div>'+link('Manage jobs','/jobs/manage')+'</div>'+
+   (visible.length?'<div class="tiles">'+visible.map(j=>'<article class="panel tile">'+avatar(initials(j.company))+'<h2><a href="#/jobs/'+j.id+'">'+esc(j.title)+'</a></h2><p>'+esc(j.company)+'</p><p class="muted">'+esc(j.location)+'</p>'+badge(j.type)+'</article>').join('')+'</div>':empty('No jobs match','Choose a different employment type.'));
+ }
+ const job=state.jobs.find(j=>'/jobs/'+j.id===path);
+ if(!job) return missing('Job','/jobs');
+ const applied=state.applications.includes(job.id);
+ return heading(job.title,job.company+' · '+job.location,link('Back to jobs','/jobs'))+panel('<div class="row">'+badge(job.type)+(applied?badge('Applied'):'')+'</div><h2>About the role</h2><p class="break">'+esc(job.description)+'</p>')+
+ (applied?empty('Application submitted','Your application is recorded in this preview.'):form('apply',input('Email address','email','type="email" required autocomplete="email"')+textarea('Note to the employer','note'),'Submit application','data-id="'+job.id+'"'));
+}
+function missing(title,back){
+ return heading(title+' unavailable')+empty('This item is unavailable','Return to the collection to choose another item.',link('Back to collection',back));
+}
+function marketplace(path){
+ const nav='<div class="seg">'+link('Browse','/marketplace',path==='/marketplace'?'active':'secondary')+link('Saved','/marketplace/saved',path.endsWith('/saved')?'active':'secondary')+link('Inventory','/marketplace/inventory',path.endsWith('/inventory')?'active':'secondary')+'</div>';
+ if(path==='/marketplace/new')return heading('Sell an item','Add the details buyers need to decide.',link('Back to marketplace','/marketplace'))+
+  form('listing','<div class="fields">'+input('Item name','title','required maxlength="120"')+input('Price in USD','price','type="number" min="0" step=".01" required')+select('Category','category',['Home & office','Electronics','Clothing','Other'])+select('Condition','condition',['New','Like new','Good','Fair'])+'</div>'+input('Pickup location','location','required')+textarea('Description','description','required'),'Publish listing');
+ if(['/marketplace','/marketplace/saved','/marketplace/inventory'].includes(path)){
+  const list=state.listings.filter(item=>path==='/marketplace'||(path.endsWith('/saved')?item.saved:item.mine));
+  const title=path.endsWith('/saved')?'Saved items':path.endsWith('/inventory')?'Inventory':'Marketplace';
+  return heading(title,path==='/marketplace'?'Shop for useful things close to home.':'Manage your marketplace activity.',link('Sell an item','/marketplace/new','primary'))+nav+
+   (list.length?'<div class="tiles">'+list.map(item=>'<article class="panel tile"><div class="product-art">'+icon(item.icon)+'</div><h2><a href="#/marketplace/'+item.id+'">'+esc(item.title)+'</a></h2><p class="amount">$'+item.price.toLocaleString('en-US')+'</p><p class="muted">'+esc(item.location)+'</p>'+action(item.saved?'Remove from saved':'Save item','save','secondary',item.id)+'</article>').join('')+'</div>':
+   empty('No items yet',path.endsWith('/saved')?'Save listings to find them again here.':'Items you publish will appear here.',link('Browse marketplace','/marketplace')));
+ }
+ const item=state.listings.find(i=>'/marketplace/'+i.id===path);
+ if(!item)return missing('Listing','/marketplace');
+ return heading(item.title,item.location,link('Back to marketplace','/marketplace'))+
+ '<div class="columns">'+panel('<div class="product-art">'+icon(item.icon)+'</div><h2>Item details</h2><p class="break">'+esc(item.description)+'</p>')+
+ panel('<p class="amount">$'+item.price.toLocaleString('en-US')+'</p><div class="row">'+badge(item.condition)+badge(item.category)+'</div><div class="row">'+action('Message seller','seller','primary',item.id)+action(item.saved?'Remove from saved':'Save item','save','secondary',item.id)+'</div>')+'</div>';
+}
+function directory(path,type){
+ const groups=type==='groups';
+ const base='/'+type;
+ const collection=groups?state.groups:state.pages;
+ const title=groups?'Groups':'Company pages';
+ const label=groups?'members':'followers';
+ if(path===base+'/new')return heading('Create a company page','Give your organization a home on LinkMe+.',link('Back to company pages','/pages'))+
+  form('page',input('Company name','title','required maxlength="80"')+input('Industry','industry','required')+textarea('About the company','description','required'),'Create page');
+ if(path===base)return heading(title,groups?'Find communities built around shared interests.':'Discover companies and follow their updates.',groups?'':link('Create page','/pages/new','primary'))+
+  '<div class="tiles">'+collection.map(item=>'<article class="panel tile">'+avatar(initials(item.name))+'<h2><a href="#'+base+'/'+item.id+'">'+esc(item.name)+'</a></h2><p class="muted">'+esc(item.description)+'</p>'+badge(item[label]+' '+label)+'</article>').join('')+'</div>';
+ const item=collection.find(i=>base+'/'+i.id===path);
+ if(!item)return missing(groups?'Group':'Company page',base);
+ const on=groups?item.joined:item.followed;
+ return heading(item.name,item[label]+' '+label,link('Back to '+title.toLowerCase(),base))+
+  panel('<div class="cover"></div><div class="identity stack">'+avatar(initials(item.name),true)+'<h2>About</h2><p class="break">'+esc(item.description)+'</p><div>'+action(groups?(on?'Leave group':'Join group'):(on?'Unfollow':'Follow'),groups?'group':'follow',on?'secondary':'primary',item.id)+'</div></div>')+
+  panel('<h2>Updates</h2><p class="muted">'+(groups?'Members can share ideas, questions, and events in this group.':'Follow this company to see its latest posts.')+'</p>');
+}
+function messages(){
+ const chat=state.chats[state.chat];
+ return heading('Messages','Private conversations with your network.')+
+  '<div class="columns chat-grid">'+panel('<h2>Conversations</h2><div class="list">'+state.chats.map((c,i)=>'<article>'+action(c.name,'chat',i===state.chat?'active':'secondary',i)+'</article>').join('')+'</div>')+
+  panel('<div class="row">'+avatar(chat.initials)+'<h2>'+esc(chat.name)+'</h2></div><hr class="line"><div class="thread">'+chat.messages.map(m=>'<p class="bubble '+(m.mine?'mine':'')+'"><span class="sr">'+(m.mine?'You: ':esc(chat.name)+': ')+'</span>'+esc(m.text)+'</p>').join('')+'</div><form class="chat-form" data-form="message">'+input('Message','text','required maxlength="1000" placeholder="Write a message…"')+submit('Send')+'</form>')+'</div>';
+}
+function account(path){
+ if(path==='/profile')return heading('Profile','Your public presence on LinkMe+.',link('Edit profile','/settings','primary'))+
+  panel('<div class="cover" id="profile-cover"></div><div class="identity stack">'+avatar(initials(state.name),true)+'<div><h2>'+esc(state.name)+'</h2><p class="muted">Product designer · Phnom Penh, Cambodia</p></div><div>'+link('Edit cover','/cover-studio')+'</div></div>')+
+  panel('<h2>About</h2><p>Building practical digital tools for independent businesses in Cambodia.</p>')+
+  panel('<h2>Activity</h2>'+(state.posts.filter(p=>p.name===state.name).map(p=>'<p class="break">'+esc(p.text)+'</p>').join('')||'<p class="muted">Your posts will appear here.</p>'));
+ if(path==='/cover-studio')return heading('Cover studio','Preview a cover for your profile.',link('Back to profile','/profile'))+
+  panel('<div class="cover" id="studio-cover" style="margin:0;height:160px"></div>')+
+  form('cover',select('Cover style','cover',['Indigo','Ocean','Sunset']),'Apply cover');
+ return heading('Settings','Manage your profile, privacy, and account appearance.')+
+  form('settings','<h2>Profile and appearance</h2>'+input('Display name','name','required maxlength="80" value="'+esc(state.name)+'"')+select('Appearance','theme',['System','Light','Dark'].sort((a,b)=>Number(b===state.theme)-Number(a===state.theme)))+'<label class="check"><input name="discoverable" type="checkbox" '+(state.discoverable!==false?'checked':'')+'> Show my profile in search</label>','Save settings')+
+  panel('<h2>Account security</h2><p class="muted">Change your password using account recovery.</p><div>'+link('Reset password','/forgot-password')+'</div>')+
+  panel('<h2>Privacy</h2><div class="row">'+link('Privacy policy','/privacy')+link('Report a concern','/report')+'</div>');
+}
+function advertising(){
+ return heading('Advertising','Create and track sponsored placements.')+
+ panel('<h2>Campaigns</h2>'+(state.campaigns.length?'<div class="list">'+state.campaigns.map(c=>'<article class="row between"><div><h3>'+esc(c.title)+'</h3><p class="muted">'+esc(c.placement)+' · $'+esc(c.budget)+'</p></div>'+badge('Pending review')+'</article>').join('')+'</div>':'<p class="muted">Campaigns you submit will appear here.</p>'))+
+ form('campaign','<h2>New campaign</h2>'+input('Campaign name','title','required maxlength="100"')+'<div class="fields">'+select('Placement','placement',['Feed','Marketplace','Jobs'])+input('Budget in USD','budget','type="number" min="1" step=".01" required')+'</div>'+input('Destination URL','url','type="url" required placeholder="https://"'),'Submit campaign')+
+ '<div>'+link('Advertising policy','/ad-policy')+'</div>';
+}
+function admin(){
+ const tabs=['Jobs','Reports','Verification','Members','Advertising'];
+ const nav='<div class="seg">'+tabs.map(tab=>'<button type="button" data-action="admin" data-id="'+tab+'" aria-pressed="'+(state.admin===tab)+'" class="'+(state.admin===tab?'active':'secondary')+'">'+tab+'</button>').join('')+'</div>';
+ let body='';
+ if(state.admin==='Jobs'){
+  const job=state.review.find(j=>j.id===state.reviewId)||state.review[0];
+  body='<div class="columns review-grid">'+panel('<h2>Pending jobs · '+state.review.length+'</h2><div class="list">'+state.review.map(j=>'<article>'+action(j.title,'review-job',j===job?'active':'secondary',j.id)+'<p class="muted">'+esc(j.company)+'</p></article>').join('')+'</div>')+
+   (job?form('decision',badge('Pending review')+'<h2 class="break">'+esc(job.title)+'</h2><p class="muted">'+esc([job.company,job.location].filter(Boolean).join(' · '))+'</p><p class="break">'+esc(job.description)+'</p><details class="quiet"><summary>'+icon('lock-keyhole')+' Private office evidence</summary><p>Sample office photo attached for review.</p></details>'+textarea('Decision reason','reason','required maxlength="2000"')+
+    '<div class="row"><button type="submit" name="outcome" value="Rejected" class="danger">Reject</button><button type="submit" name="outcome" value="Changes requested" class="secondary">Request changes</button></div>','Approve','data-id="'+job.id+'"'):empty('Queue clear','New job submissions will appear here.'))+'</div>';
+ } else if(state.admin==='Reports'){
+  body=state.reports.length?panel('<h2>Open reports</h2><div class="list">'+state.reports.map(r=>'<article class="row between"><div><h3>'+esc(r.category)+'</h3><p class="break">'+esc(r.details)+'</p></div>'+action('Resolve report','resolve','secondary',r.id)+'</article>').join('')+'</div>'):empty('No open reports','New member reports will appear here.');
+ } else if(state.admin==='Members'){
+  body=panel('<h2>Members</h2><table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead><tbody><tr><td>'+esc(state.name)+'</td><td>Member</td><td>Active</td></tr><tr><td>Kanika Srey</td><td>Member</td><td>Active</td></tr></tbody></table>');
+ } else if(state.admin==='Advertising'){
+  body=state.campaigns.length?panel('<h2>Pending campaigns</h2><div class="list">'+state.campaigns.map(c=>'<article><h3>'+esc(c.title)+'</h3><p class="muted">'+esc(c.placement+' · $'+c.budget)+'</p>'+badge('Pending review')+'</article>').join('')+'</div>'):empty('No campaigns to review','Campaigns submitted by advertisers will appear here.');
+ } else {
+  body=empty('No verification requests','Member verification requests will appear here.');
+ }
+ return heading('Admin','Moderation and review workspace.')+nav+body;
+}
+const policyContent = {
+ '/about':['About LinkMe+','A professional network for Cambodia.',[['What you can do','Build a profile, follow companies, join communities, and discover local jobs.'],['Connect locally','Find people and opportunities in your industry or neighborhood.']],['Explore the feed','/feed']],
+ '/ads':['Advertise on LinkMe+','Reach professionals where they discover work, companies, and local listings.',[['Sponsored placements','Choose a placement and submit your campaign for review.'],['Campaign review','Reviewers check destination and creative details before a campaign is approved.']],['Open advertising','/advertising']],
+ '/careers':['Careers','Explore work and meet local employers.',[['Find open roles','Browse the jobs directory for current listings.']],['Browse jobs','/jobs']],
+ '/press':['Press','Product information for media and partners.',[['About the platform','LinkMe+ brings professional profiles, jobs, and local communities together.'],['Media inquiries','Use the help center to find the right support channel.']],['Get help','/help']],
+ '/safety':['Safety','Tools for managing unwanted contact and content.',[['Report a concern','Describe the issue and include only details needed for review.'],['Keep evidence private','Share sensitive documents only through the designated private workflow.']],['Report a concern','/report']],
+ '/privacy':['Privacy Policy','How to find information about your data and visibility.',[['Profile visibility','Review public profile details and discovery preferences.'],['Private information','Review how private messages and verification evidence are handled.'],['Data requests','Use support for questions about account data.']],['Open settings','/settings']],
+ '/terms':['Terms of Service','The agreement that applies when using LinkMe+.',[['Your account','Keep your credentials secure and use accurate account information.'],['Using the platform','Review the rules for posts, listings, jobs, and interactions.']],['Safety center','/safety']],
+ '/cookies':['Cookie Policy','Information about cookies and browser storage.',[['Essential storage','Sign-in and security features can use browser storage.'],['Preferences','Use browser settings to manage stored data.']],['Privacy Policy','/privacy']],
+ '/ad-policy':['Advertising Policy','Requirements for sponsored placements.',[['Campaign review','Provide accurate copy and a destination that matches the campaign.'],['Restricted content','Review eligibility before submitting a campaign.']],['Open advertising','/advertising']],
+ '/help':['Help center','Find help for your account and activity.',[['Signing in','Use account recovery if you forgot your password.'],['Job review','Check Manage jobs for a status or decision reason.'],['Safety and reporting','Use Report a concern for suspicious content or activity.']],['Report a concern','/report']],
+ '/account-restricted':['Account restricted','Some account actions are unavailable.',[['Request a review','Use the report form if you believe a restriction was applied in error.']],['Contact support','/report']],
+};
+function publicScreen(path){
+ if(path==='/report')return heading('Report a concern','Share the details a reviewer needs to investigate.',link('Back to help','/help'))+
+ form('report',select('Category','category',['Harassment or abuse','Suspicious listing','Job scam','Account access','Other'])+input('Content link','url','type="url" placeholder="https://"')+textarea('What happened?','details','required maxlength="2000"'),'Submit report');
+ const [title,description,content,cta]=policyContent[path];
+ return '<article class="policy stack">'+heading(title,description)+panel(content.map(([section,text])=>'<section><h2>'+section+'</h2><p>'+text+'</p></section>').join(''))+'<div>'+link(...cta)+'</div></article>';
+}
+const covers = {Indigo:'linear-gradient(120deg,#244bc4,#7652d1)',Ocean:'linear-gradient(120deg,#064963,#168b9b)',Sunset:'linear-gradient(120deg,#a13541,#bb621d)'};
+function route(){
+ const hash=location.hash.slice(1);
+ const url=new URL(hash.startsWith('/')?hash:'/feed',location.origin==='null'?'https://preview.invalid':location.origin);
+ return {path:url.pathname,query:url.searchParams.get('q')||''};
+}
+function basePath(path){
+ return aliases[path]||(path.split('/').length>2?'/'+path.split('/')[1]:path);
+}
+function pageContent(path,query){
+ if(path==='/')return home();
+ if(['/login','/register','/forgot-password','/reset-password'].includes(path))return auth(path);
+ if(path==='/feed')return feed();
+ if(path==='/search')return search(query);
+ if(path.startsWith('/jobs'))return jobs(path);
+ if(path.startsWith('/marketplace'))return marketplace(path);
+ if(path.startsWith('/groups'))return directory(path,'groups');
+ if(path.startsWith('/pages'))return directory(path,'pages');
+ if(path==='/messages')return messages();
+ if(['/profile','/settings','/cover-studio'].includes(path))return account(path);
+ if(path==='/advertising')return advertising();
+ if(path==='/admin')return admin();
+ if(path==='/report'||Object.hasOwn(policyContent,path))return publicScreen(path);
+ return missing('Page','/feed');
+}
+function railLink(path,label,iconName){
+ return '<a href="#'+path+'">'+(iconName?icon(iconName):'')+esc(label)+'</a>';
+}
+document.getElementById('rail').innerHTML=Object.entries(sections).map(([label,items])=>
+ '<section><h2>'+label+'</h2>'+items.map(item=>railLink(...item)).join('')+'</section>').join('')+
+ '<details><summary>Public and account screens</summary>'+publicLinks.map(item=>railLink(...item)).join('')+'</details>'+
+ '<details><summary>Detail and form screens</summary>'+detailLinks.map(item=>railLink(...item)).join('')+'</details>';
+picker.innerHTML=Object.entries({...sections,'Public and account':publicLinks,'Details and forms':detailLinks}).map(([label,items])=>
+ '<optgroup label="'+label+'">'+items.map(([path,name])=>'<option value="'+path+'">'+esc(name)+'</option>').join('')+'</optgroup>').join('');
+picker.addEventListener('change',()=>go(picker.value));
+function notify(message){status.textContent=message}
+function render(moveFocus=false){
+ const {path,query}=route();
+ const base=basePath(path);
+ const name=allRoutes.find(row=>row[0]===path)?.[1]||allRoutes.find(row=>row[0]===base)?.[1]||'Preview';
+ document.title=name+' · LinkMe+';
+ document.body.classList.toggle('public-view',publicLinks.some(row=>row[0]===path));
+ main.innerHTML='<div class="wrap">'+pageContent(path,query)+'</div>';
+ const exact=allRoutes.some(row=>row[0]===path);
+ const selectedPath=exact?path:base;
+ if(moveFocus)for(const group of document.querySelectorAll('#rail details'))group.open=Boolean(group.querySelector('a[href="#'+selectedPath+'"]'));
+ for(const node of document.querySelectorAll('#rail a')){
+  if(node.getAttribute('href')==='#'+selectedPath){
+   node.setAttribute('aria-current','page');
+   const parent=node.closest('details');
+   if(parent)parent.open=true;
+  }else node.removeAttribute('aria-current');
+ }
+ picker.value=selectedPath;
+ document.getElementById('global-search').value=query;
+ const profile=document.querySelector('.top-actions .avatar');
+ profile.textContent=initials(state.name);
+ profile.parentElement.setAttribute('aria-label',state.name+' profile');
+ const cover=document.querySelector('#profile-cover,#studio-cover');
+ if(cover)cover.style.background=covers[state.cover||'Indigo'];
+ const coverSelect=document.querySelector('[name=cover]');
+ if(coverSelect)coverSelect.value=state.cover||'Indigo';
+ document.documentElement.style.colorScheme=state.theme&&state.theme!=='System'?state.theme.toLowerCase():'light dark';
+ renderIcons();
+ if(moveFocus){
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+ }
+}
+let nextStatus='';
+function go(path,message=''){
+ notify(message);
+ if(location.hash===href(path))render(true);
+ else{nextStatus=message;location.hash=href(path);}
+}
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#main'){main.focus();return;}
+ notify(nextStatus);nextStatus='';
+ render(true);
+});
+function refresh(key,id='',focus=true){
+ render();
+ if(!focus)return;
+ const control=Array.from(main.querySelectorAll('[data-action]')).find(node=>node.dataset.action===key&&node.dataset.id===String(id));
+ (control||main).focus({preventScroll:true});
+}
+main.addEventListener('click',event=>{
+ const button=event.target.closest('[data-action]');
+ if(!button)return;
+ const {action:key,id}=button.dataset;
+ switch(key){
+  case 'like': {
+   const post=state.posts[Number(id)];
+   post.liked=!post.liked;
+   post.likes+=post.liked?1:-1;
+   break;
+  }
+  case 'job-filter': state.filter=id;break;
+  case 'save': {
+   const listing=state.listings.find(item=>item.id===id);
+   listing.saved=!listing.saved;
+   notify(listing.saved?'Item saved.':'Item removed from saved.');
+   break;
+  }
+  case 'seller': state.chat=1;go('/messages');return;
+  case 'chat':state.chat=Number(id);break;
+  case 'group': {
+   const item=state.groups.find(g=>g.id===id);
+   item.joined=!item.joined;
+   item.members+=item.joined?1:-1;
+   notify(item.joined?'You joined the group.':'You left the group.');
+   break;
+  }
+  case 'follow': {
+   const item=state.pages.find(p=>p.id===id);
+   item.followed=!item.followed;
+   item.followers+=item.followed?1:-1;
+   notify(item.followed?'You followed the company.':'You unfollowed the company.');
+   break;
+  }
+  case 'admin':state.admin=id;notify('');break;
+  case 'review-job':state.reviewId=id;notify('');break;
+  case 'resolve':state.reports=state.reports.filter(r=>r.id!==id);notify('Report resolved.');break;
+  default:return;
+ }
+ refresh(key,id);
+});
+main.addEventListener('change',event=>{
+ if(event.target.name==='cover')document.getElementById('studio-cover').style.background=covers[event.target.value];
+});
+document.addEventListener('submit',event=>{
+ const source=event.target;
+ const key=source.dataset.form;
+ if(!key)return;
+ event.preventDefault();
+ const data=Object.fromEntries(Array.from(new FormData(source),([name,value])=>[name,String(value).trim()]));
+ const blank=Array.from(source.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]')).find(field=>!field.value.trim());
+ if(blank){
+  const error=source.querySelector('.form-error');
+  if(error){error.hidden=false;error.textContent='Complete '+blank.labels[0].textContent.trim().toLowerCase()+'.';}
+  blank.focus();
+  return;
+ }
+ switch(key){
+  case 'search':go('/search'+(data.query?'?q='+encodeURIComponent(data.query):''));return;
+  case 'register':state.name=data.name;go('/feed','Sample account created.');return;
+  case 'login':go('/feed','Signed in to the prototype.');return;
+  case 'forgot-password':go('/reset-password','Reset link simulated. Continue to set a new password.');return;
+  case 'reset-password':go('/login','Sample password reset complete.');return;
+  case 'post':
+   state.posts.unshift({name:state.name,initials:initials(state.name),meta:'Just now',text:data.text,liked:false,likes:0});
+   notify('Post published.');
+   break;
+  case 'job': {
+   const job={...data,id:identifier(data.title),status:'Pending review'};
+   state.review.unshift(job);
+   state.reviewId=job.id;
+   state.admin='Jobs';
+   go('/jobs/manage','Job submitted for review.');
+   return;
+  }
+  case 'decision': {
+   const index=state.review.findIndex(job=>job.id===source.dataset.id);
+   if(index<0)return;
+   const [job]=state.review.splice(index,1);
+   const outcome=event.submitter?.value||'Approved';
+   job.status=outcome==='Approved'?'Published':outcome;
+   job.reason=data.reason;
+   if(outcome==='Approved')state.jobs.unshift(job);
+   else state.reviewed.unshift(job);
+   state.reviewId=state.review[0]?.id;
+   notify(outcome+' · '+job.title);
+   break;
+  }
+  case 'apply':state.applications.push(source.dataset.id);notify('Application submitted.');break;
+  case 'listing': {
+   const id=identifier(data.title);
+   state.listings.unshift({...data,id,price:Number(data.price),mine:true,saved:false,icon:'package'});
+   go('/marketplace/'+id,'Listing published.');
+   return;
+  }
+  case 'page': {
+   const id=identifier(data.title);
+   state.pages.unshift({id,name:data.title,description:data.industry+' · '+data.description,followers:0,followed:false});
+   go('/pages/'+id,'Company page created.');
+   return;
+  }
+  case 'message':state.chats[state.chat].messages.push({mine:true,text:data.text});notify('Message sent.');break;
+  case 'cover':state.cover=data.cover;go('/profile','Profile cover updated.');return;
+  case 'settings':state.name=data.name;state.theme=data.theme;state.discoverable=Boolean(data.discoverable);notify('Settings saved.');break;
+  case 'campaign':state.campaigns.unshift(data);notify('Campaign submitted for review.');break;
+  case 'report':
+   state.reports.unshift({...data,id:identifier(data.category)});
+   state.admin='Reports';
+   go('/help','Report submitted.');
+   return;
+  default:return;
+ }
+ render();
+ const next=main.querySelector('[data-form="'+key+'"] input,[data-form="'+key+'"] textarea,[data-form="'+key+'"] select');
+ (next||main).focus({preventScroll:true});
+});
+function renderIcons(){
+ for(const placeholder of document.querySelectorAll('[data-icon]:not([data-rendered])')){
+  placeholder.dataset.rendered='true';
+  placeholder.setAttribute('aria-hidden','true');
+  placeholder.innerHTML=ICONS[placeholder.dataset.icon]||'';
+ }
+}
+render();
+
+
+</script>
+</body>
+</html>
+
+
+

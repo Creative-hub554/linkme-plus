@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
 
 export default function PrivacyPage() {
   return (
@@ -28,7 +29,7 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2 className="font-semibold text-foreground mb-2">Your Rights</h2>
-            <p>You can access, update, or delete your account information at any time through Settings. You may also request a copy of all data we hold about you.</p>
+            <p>You can view and update your account information in <Link href="/settings" className="underline">Settings</Link>. Under Account data, you can request account deletion or a copy of your data and check your request status.</p>
           </section>
         </CardContent>
       </Card>

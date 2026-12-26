@@ -64,8 +64,10 @@ import { assertStorageConfigured, deleteStoredObjects, putObject } from "@/lib/r
 import { fakeDb, resetFakeDb } from "@/test/fake-db";
 import { expectGatedNone, expectGatedSequence } from "@/test/expect-gated";
 
-function imageFile(name = "me.png", type = "image/png") {
-  return new File(["photo-bytes"], name, { type });
+const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function imageFile() {
+  return new File([PNG_SIGNATURE], "me.bin", { type: "application/octet-stream" });
 }
 
 function uploadRequest(file: File) {
@@ -91,7 +93,11 @@ describe("POST /api/profile/avatar", () => {
     // Keyed by the member, under the avatar folder, and that exact URL is what
     // the profile row is given — not a second, freshly generated one.
     expect(avatarUrl).toContain("/avatars/member-1/");
-    expect(putObject).toHaveBeenCalledOnce();
+    expect(putObject).toHaveBeenCalledExactlyOnceWith(
+      expect.stringMatching(/\.png$/),
+      expect.any(File),
+      "image/png",
+    );
     expectGatedSequence("writes", [{ table: "profiles", values: { avatarUrl } }]);
     // The first photo a member ever gets replaces an empty column, so nothing
     // is offered up and the bucket is not asked to remove anything.
@@ -159,7 +165,7 @@ describe("POST /api/profile/avatar", () => {
   });
 
   it("refuses a file that is not an image before storing it", async () => {
-    const response = await POST(uploadRequest(imageFile("notes.txt", "text/plain")));
+    const response = await POST(uploadRequest(new File(["notes"], "me.png", { type: "image/png" })));
 
     expect(response.status).toBe(400);
     expect(putObject).not.toHaveBeenCalled();

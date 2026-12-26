@@ -3,6 +3,7 @@ import { ensureLocalUserProfile } from "@/lib/db/ensure-profile";
 import { profiles } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { requireAuth, successResponse, errorResponse } from "@/lib/api-helpers";
+import { detectUploadType } from "@/lib/file-signature";
 import { createClient } from "@/utils/supabase/server";
 import {
   assertStorageConfigured,
@@ -41,10 +42,13 @@ export async function POST(request: Request) {
       return errorResponse("A profile photo is required");
     }
 
-    const validation = validateFile({ type: file.type, size: file.size }, "avatar");
-    if (!validation.valid || !file.type.startsWith("image/")) {
-      return errorResponse(validation.error || "Profile photos must be JPG, PNG, GIF, or WebP images");
+    const detected = await detectUploadType(file);
+    if (!detected || !detected.mime.startsWith("image/")) {
+      return errorResponse("File type not allowed");
     }
+
+    const validation = validateFile({ type: detected.mime, size: file.size }, "avatar");
+    if (!validation.valid) return errorResponse(validation.error!);
 
     try {
       assertStorageConfigured();
@@ -55,8 +59,8 @@ export async function POST(request: Request) {
     // Upload first. Profile persistence can be retried independently, so a
     // temporary database outage must not prevent the user from receiving a
     // successful R2 upload.
-    const key = generateKey(getFolderForPurpose("avatar"), session.user.id, file.name);
-    await putObject(key, file, file.type);
+    const key = generateKey(getFolderForPurpose("avatar"), session.user.id, `upload.${detected.extension}`);
+    await putObject(key, file, detected.mime);
     const avatarUrl = getPublicUrl(key);
 
     // The photo this upload is about to displace is read *before* the write. It

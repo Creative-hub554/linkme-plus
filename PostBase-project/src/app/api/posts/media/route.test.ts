@@ -33,8 +33,10 @@ vi.mock("@/lib/r2", async (importOriginal) => {
 import { POST } from "./route";
 import { assertStorageConfigured, putObject } from "@/lib/r2";
 
-function imageFile(name = "photo.png", type = "image/png") {
-  return new File(["photo-bytes"], name, { type });
+const PNG_SIGNATURE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function imageFile() {
+  return new File([PNG_SIGNATURE], "photo.bin", { type: "application/octet-stream" });
 }
 
 function uploadRequest(file?: File) {
@@ -58,7 +60,11 @@ describe("POST /api/posts/media", () => {
     expect(payload.key).toContain("posts/member-1/");
     expect(payload.url).toBe(`https://test.r2.dev/${payload.key}`);
     expect(payload.type).toBe("image/png");
-    expect(vi.mocked(putObject)).toHaveBeenCalledOnce();
+    expect(vi.mocked(putObject)).toHaveBeenCalledExactlyOnceWith(
+      expect.stringMatching(/\.png$/),
+      expect.any(File),
+      "image/png",
+    );
   });
 
   it("refuses a request with no file, without reaching storage", async () => {
@@ -69,7 +75,7 @@ describe("POST /api/posts/media", () => {
   });
 
   it("refuses a disallowed type before storing it", async () => {
-    const response = await POST(uploadRequest(imageFile("notes.txt", "text/plain")));
+    const response = await POST(uploadRequest(new File(["notes"], "photo.png", { type: "image/png" })));
 
     expect(response.status).toBe(400);
     expect(vi.mocked(putObject)).not.toHaveBeenCalled();
